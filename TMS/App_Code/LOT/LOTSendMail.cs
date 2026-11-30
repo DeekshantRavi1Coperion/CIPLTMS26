@@ -3383,25 +3383,38 @@ public class LOTSendMail
                 if (LOTMainItemID == 1) // 1 is for  Valves
                 {
 
+                    //if (LOTMainSubitemID == 3 || LOTMainSubitemID == 4) //3 for 'DV' & 4 for 'GDV'
+                    //{
+                    //    foreach (DataRow dr2 in dsMailInfo.Tables[13].Select("TYPE_ID='2' "))
+                    //    {
+                    //        objLOTMailInfoProperties.ValvesAdditionalEmailCC += Convert.ToString(dr2["EMAIL_ID"]);
+                    //    }
+                    //}
+
+
                     if (LOTMainSubitemID == 3 || LOTMainSubitemID == 4) //3 for 'DV' & 4 for 'GDV'
                     {
-                        foreach (DataRow dr2 in dsMailInfo.Tables[13].Select("TYPE_ID='2' "))
+                        foreach (DataRow dr2 in dsMailInfo.Tables[13].Select("TYPE_ID='2'"))
                         {
-                            objLOTMailInfoProperties.ValvesAdditionalEmailCC = Convert.ToString(dr2["EMAIL_ID"]);
+                            if (dr2["EMAIL_ID"] != DBNull.Value && !string.IsNullOrEmpty(Convert.ToString(dr2["EMAIL_ID"])))
+                            {
+                                objLOTMailInfoProperties.ValvesAdditionalEmailCC += Convert.ToString(dr2["EMAIL_ID"]).Trim() + ";";
+                            }
+                        }
+
+                        if (!string.IsNullOrEmpty(objLOTMailInfoProperties.ValvesAdditionalEmailCC))
+                        {
+                            objLOTMailInfoProperties.ValvesAdditionalEmailCC = objLOTMailInfoProperties.ValvesAdditionalEmailCC.TrimEnd(';');
                         }
                     }
 
+
+
                 }
 
-
-
-
                 //DataRow dr0 = dsMailInfo.Tables[13].Rows[0];
-
-
                 //if (Convert.ToInt32(dr0["TYPE_ID"]) == 1)
                 //{
-
                 //}
 
 
