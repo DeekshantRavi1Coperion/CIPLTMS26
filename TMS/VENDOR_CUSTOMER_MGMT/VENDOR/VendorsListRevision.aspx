@@ -2180,7 +2180,7 @@
 
                         <div class="employee-grid-container">
 
-                            <fieldset class="filter-card">
+                            <fieldset class="popup-grid-fieldset">
                                 <legend>Billing Address:
                                 <asp:Label ID="lblBillingAddressRecords" runat="server" Text="[0]" />
                                 </legend>
@@ -2306,7 +2306,7 @@
 
                         <div class="employee-grid-container">
 
-                            <fieldset class="filter-card">
+                            <fieldset class="popup-grid-fieldset">
                                 <legend>Contact Person Details:
                                 <asp:Label ID="lblContactPersonRecords" runat="server" Text="[0]" />
 
@@ -2602,7 +2602,7 @@
 
                     <div class="employee-grid-container">
 
-                        <fieldset class="filter-card">
+                        <fieldset class="popup-grid-fieldset">
                             <legend>Attachments:
                                 <asp:Label ID="lblAttachmentsRecords" runat="server" Text="[0]" /></legend>
 
@@ -2690,7 +2690,7 @@
 
                     <div class="employee-grid-container">
 
-                        <fieldset class="filter-card">
+                        <fieldset class="popup-grid-fieldset">
                             <legend>View Remarks</legend>
 
                             <asp:GridView ID="gvRemarks"
