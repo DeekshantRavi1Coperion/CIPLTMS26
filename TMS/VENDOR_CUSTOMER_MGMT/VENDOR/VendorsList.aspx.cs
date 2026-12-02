@@ -950,9 +950,55 @@ public partial class VENDOR_CUSTOMER_MGMT_VENDOR_VendorsList : System.Web.UI.Pag
     //    GetVendorsList();
     //}
 
+    //protected void btnUpdateStatus_Click(object sender, EventArgs e)
+    //{
+    //    int statusId = Convert.ToInt32(ViewState["NEXT_STATUS_ID"]);
+    //    if (statusId == (int)StatusAndTypes.EnumStatus.Amended_3)
+    //    {
+    //        //SaveVendor(statusId, false, false);
+    //        SaveVendor(statusId);
+    //    }
+    //    else
+    //    {
+    //        UpdateStatus(statusId);
+    //    }
+
+    //    GetVendorsList();
+
+    //}
+
     protected void btnUpdateStatus_Click(object sender, EventArgs e)
     {
         int statusId = Convert.ToInt32(ViewState["NEXT_STATUS_ID"]);
+
+        if (statusId == (int)StatusAndTypes.EnumStatus.FinalApproved_7 && dvDeclarationBD.Visible)
+        {
+            bool isValid = true;
+            System.Drawing.Color errorColor = System.Drawing.ColorTranslator.FromHtml("#F7627F");
+
+            txtDeclarationBankdetailsToS.BorderColor = string.IsNullOrEmpty(txtDeclarationBankdetailsToS.Text.Trim()) ? errorColor : System.Drawing.Color.Empty;
+            txtNameofPersonContactedBankdetailsToS.BorderColor = string.IsNullOrEmpty(txtNameofPersonContactedBankdetailsToS.Text.Trim()) ? errorColor : System.Drawing.Color.Empty;
+            txtContactNumberBankdetailsToS.BorderColor = string.IsNullOrEmpty(txtContactNumberBankdetailsToS.Text.Trim()) ? errorColor : System.Drawing.Color.Empty;
+            txtDateTimeofConfirmationBankdetailsToS.BorderColor = string.IsNullOrEmpty(hdDateTimeofConfirmationBankdetailsToS.Value.Trim()) ? errorColor : System.Drawing.Color.Empty;
+            txtContactedbyBankdetailsToS.BorderColor = string.IsNullOrEmpty(txtContactedbyBankdetailsToS.Text.Trim()) ? errorColor : System.Drawing.Color.Empty;
+
+            if (string.IsNullOrEmpty(txtDeclarationBankdetailsToS.Text.Trim()) ||
+                string.IsNullOrEmpty(txtNameofPersonContactedBankdetailsToS.Text.Trim()) ||
+                string.IsNullOrEmpty(txtContactNumberBankdetailsToS.Text.Trim()) ||
+                string.IsNullOrEmpty(hdDateTimeofConfirmationBankdetailsToS.Value.Trim()) ||
+                string.IsNullOrEmpty(txtContactedbyBankdetailsToS.Text.Trim()))
+            {
+                isValid = false;
+            }
+
+            if (!isValid)
+            {
+                ExceptionUpdateMessage("Please fill all mandatory Bank Details Declaration fields.");
+                mpeUpdateLOT.Show();
+                return;
+            }
+        }
+
         if (statusId == (int)StatusAndTypes.EnumStatus.Amended_3)
         {
             //SaveVendor(statusId, false, false);
@@ -964,7 +1010,6 @@ public partial class VENDOR_CUSTOMER_MGMT_VENDOR_VendorsList : System.Web.UI.Pag
         }
 
         GetVendorsList();
-
     }
 
     protected void btnSendToAmendment_Click(object sender, EventArgs e)
