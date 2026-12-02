@@ -2371,52 +2371,55 @@
 
 
 
-                            <div id="dvDeclarationBD" runat="server" visible="false">
+                            <div class="full-width">
 
-                                <div class="full-width">
-                                    <h5><i>Declaration in case of change in Bank details</i></h5>
+                                <div id="dvDeclarationBD" runat="server" visible="false">
+
+                                    <div class="full-width">
+                                        <h5><i>Declaration in case of change in Bank details</i></h5>
+                                    </div>
+
+                                    <label>Declaration:</label>
+                                    <asp:TextBox ID="txtDeclarationBankdetailsToS" runat="server"
+                                        CssClass="form-control"
+                                        TextMode="MultiLine" Rows="6"
+                                        Enabled="false">                                       
+                                    </asp:TextBox>
+
+                                    <label>Name of Person Contacted:</label>
+                                    <asp:TextBox ID="txtNameofPersonContactedBankdetailsToS" runat="server"
+                                        CssClass="form-control" />
+
+                                    <label>Contact Number:</label>
+                                    <asp:TextBox ID="txtContactNumberBankdetailsToS" runat="server"
+                                        CssClass="form-control" />
+
+                                    <label>Date & Time of Confirmation</label>
+                                    <table width="100%">
+                                        <tr>
+                                            <td>
+                                                <asp:TextBox ID="txtDateTimeofConfirmationBankdetailsToS" runat="server" ReadOnly="true"
+                                                    CssClass="form-control"></asp:TextBox>
+                                                <asp:HiddenField ID="hdDateTimeofConfirmationBankdetailsToS" runat="server" />
+                                                <ajax:CalendarExtender ID="calendarDateTimeofConfirmationBankdetailsToS"
+                                                    PopupButtonID="imgbtnDateTimeofConfirmationBankdetailsToS"
+                                                    runat="server" TargetControlID="txtDateTimeofConfirmationBankdetailsToS" Format="dd-MMM-yyyy"
+                                                    OnClientDateSelectionChanged="clientChangedDateTimeofConfirmationBankdetailsToS">
+                                                </ajax:CalendarExtender>
+                                            </td>
+                                            <td align="right">
+                                                <asp:ImageButton ID="imgbtnDateTimeofConfirmationBankdetailsToS" runat="server" ImageUrl="~/Images/Calendar2.png"
+                                                    ToolTip="Date & Time of Confirmation" />
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                    <label>Contacted by</label>
+                                    <asp:TextBox ID="txtContactedbyBankdetailsToS" runat="server" CssClass="form-control" />
+
                                 </div>
 
-                                <label>Declaration:</label>
-                                <asp:TextBox ID="txtDeclarationBankdetailsToS" runat="server"
-                                    CssClass="form-control"
-                                    TextMode="MultiLine" Rows="6"
-                                    Enabled="false">                                       
-                                </asp:TextBox>
-
-                                <label>Name of Person Contacted:</label>
-                                <asp:TextBox ID="txtNameofPersonContactedBankdetailsToS" runat="server"
-                                    CssClass="form-control" />
-
-                                <label>Contact Number:</label>
-                                <asp:TextBox ID="txtContactNumberBankdetailsToS" runat="server"
-                                    CssClass="form-control" />
-
-                                <label>Date & Time of Confirmation</label>
-                                <table width="100%">
-                                    <tr>
-                                        <td>
-                                            <asp:TextBox ID="txtDateTimeofConfirmationBankdetailsToS" runat="server" ReadOnly="true"
-                                                CssClass="form-control"></asp:TextBox>
-                                            <asp:HiddenField ID="hdDateTimeofConfirmationBankdetailsToS" runat="server" />
-                                            <ajax:CalendarExtender ID="calendarDateTimeofConfirmationBankdetailsToS"
-                                                PopupButtonID="imgbtnDateTimeofConfirmationBankdetailsToS"
-                                                runat="server" TargetControlID="txtDateTimeofConfirmationBankdetailsToS" Format="dd-MMM-yyyy"
-                                                OnClientDateSelectionChanged="clientChangedDateTimeofConfirmationBankdetailsToS">
-                                            </ajax:CalendarExtender>
-                                        </td>
-                                        <td align="right">
-                                            <asp:ImageButton ID="imgbtnDateTimeofConfirmationBankdetailsToS" runat="server" ImageUrl="~/Images/Calendar2.png"
-                                                ToolTip="Date & Time of Confirmation" />
-                                        </td>
-                                    </tr>
-                                </table>
-
-                                <label>Contacted by</label>
-                                <asp:TextBox ID="txtContactedbyBankdetailsToS" runat="server" CssClass="form-control" />
-
                             </div>
-
                         </div>
                     </fieldset>
 
