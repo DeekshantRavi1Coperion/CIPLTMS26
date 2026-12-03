@@ -1998,16 +1998,6 @@
     </div>
 
 
-
-
-
-
-
-
-
-
-
-    <%-- EDIT/UPDATE STATUS START--%>
     <asp:Button ID="btnShowPopup" runat="server" Style="display: none" />
     <ajax:ModalPopupExtender ID="mpeUpdateLOT" runat="server" TargetControlID="btnShowPopup"
         PopupControlID="pnlpopup" CancelControlID="imgBtnCancel" BackgroundCssClass="modalBackground">
@@ -2028,6 +2018,26 @@
                 <legend>Vendor Details</legend>
 
                 <div class="form-grid form-grid-2">
+
+                 <%--   --added new panel --%>
+                    <asp:Panel ID="pnlRevisionFor" runat="server" CssClass="full-width" Visible="false">
+                        <fieldset class="form-card">
+                            <legend>Revision For</legend>
+                            <div class="full-width">
+                                <asp:CheckBoxList
+                                    ID="chkListRevisionsForToS"
+                                    runat="server"
+                                    RepeatDirection="Horizontal"
+                                    RepeatColumns="4"
+                                    CssClass="chkHorizontal"
+                                    Enabled="false">
+                                </asp:CheckBoxList>
+                            </div>
+                        </fieldset>
+                    </asp:Panel>
+                
+                     <%--   --added new panel --%>
+
 
                     <div class="full-width">
 

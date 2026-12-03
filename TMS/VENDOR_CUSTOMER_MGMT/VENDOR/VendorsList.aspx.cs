@@ -2854,25 +2854,25 @@ public partial class VENDOR_CUSTOMER_MGMT_VENDOR_VendorsList : System.Web.UI.Pag
     }
 
 
-    //private void BindRevisionTypes()
-    //{
-    //    try
-    //    {
-    //        dsRevisiontype = objVCM.GetRevisionType((int)StatusAndTypes.EnumEntityType.Vendor);
-    //        if (dsRevisiontype.Tables.Count > 0 && dsRevisiontype.Tables[0].Rows.Count > 0)
-    //        {
-    //            chkListRevisionsForToS.DataSource = dsRevisiontype.Tables[0];
-    //            chkListRevisionsForToS.DataTextField = "NAME";
-    //            chkListRevisionsForToS.DataValueField = "PID";
-    //            chkListRevisionsForToS.DataBind();
-    //        }
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        ExceptionMessage(ex.ToString());
-    //        return;
-    //    }
-    //}
+    private void BindRevisionTypes()
+    {
+        try
+        {
+            dsRevisiontype = objVCM.GetRevisionType((int)StatusAndTypes.EnumEntityType.Vendor);
+            if (dsRevisiontype.Tables.Count > 0 && dsRevisiontype.Tables[0].Rows.Count > 0)
+            {
+                chkListRevisionsForToS.DataSource = dsRevisiontype.Tables[0];
+                chkListRevisionsForToS.DataTextField = "NAME";
+                chkListRevisionsForToS.DataValueField = "PID";
+                chkListRevisionsForToS.DataBind();
+            }
+        }
+        catch (Exception ex)
+        {
+            ExceptionMessage(ex.ToString());
+            return;
+        }
+    }
 
 
     protected void DownloadDOCsZip(int vendorId, int vendorTypeId, string vendorName)
@@ -4391,6 +4391,28 @@ public partial class VENDOR_CUSTOMER_MGMT_VENDOR_VendorsList : System.Web.UI.Pag
             if (dsVendorDetails.Tables[8] != null && dsVendorDetails.Tables[8].Rows.Count > 0)
                 dtFinalApprovers = dsVendorDetails.Tables[8];
         }
+
+
+        // --- new code---
+        pnlRevisionFor.Visible = false;
+        chkListRevisionsForToS.Items.Clear();
+
+        if (dtRevisionTypes != null && dtRevisionTypes.Rows.Count > 0)
+        {
+            pnlRevisionFor.Visible = true;
+            BindRevisionTypes();
+
+            foreach (DataRow drRev in dtRevisionTypes.Rows)
+            {
+                string revTypeId = Convert.ToString(drRev["REVISION_TYPE_FID"]);
+                System.Web.UI.WebControls.ListItem item = chkListRevisionsForToS.Items.FindByValue(revTypeId);
+                if (item != null)
+                {
+                    item.Selected = true;
+                }
+            }
+        }
+        // ---------------------------------
 
 
         if (dtVendorDetails.Rows.Count > 0)
