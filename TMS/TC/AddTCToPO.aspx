@@ -909,8 +909,6 @@
             }
         }
     </script>--%>
-
-
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder2" runat="Server">
     <asp:ToolkitScriptManager ID="ScriptManager2" runat="server">
@@ -995,7 +993,7 @@
 
                 </div>
             </fieldset>
-            <div class="full-width">
+            <div class="full-width button-group">
                 <asp:Button ID="btnSearch" CssClass="button" Width="100%" runat="server" Text="Search"
                     OnClientClick="return ValidateAllSearch();" OnClick="btnSearch_Click" />
 
@@ -1072,6 +1070,22 @@
                             </ItemTemplate>
                         </asp:TemplateField>
 
+                        <asp:TemplateField HeaderText="TC4" ItemStyle-HorizontalAlign="Center">
+                            <ItemTemplate>
+                                <asp:ImageButton ID="imgBtnTCAttachment4" Height="30px" Width="30px" CommandArgument="ViewATTACHMENT4"
+                                    ImageUrl="~/Images/pdficon3.png"
+                                    runat="server" />
+                            </ItemTemplate>
+                        </asp:TemplateField>
+
+                        <asp:TemplateField HeaderText="TC5" ItemStyle-HorizontalAlign="Center">
+                            <ItemTemplate>
+                                <asp:ImageButton ID="imgBtnTCAttachment5" Height="30px" Width="30px" CommandArgument="ViewATTACHMENT5"
+                                    ImageUrl="~/Images/pdficon3.png"
+                                    runat="server" />
+                            </ItemTemplate>
+                        </asp:TemplateField>
+
                         <asp:TemplateField HeaderText="PO No.">
                             <ItemTemplate>
                                 <asp:Label ID="lblPORecordID" runat="server" Visible="false" Text='<%# Eval("PO_RECORD_ID") %>' />
@@ -1079,38 +1093,71 @@
                                 <asp:Label ID="lblTCRecordID1" runat="server" Visible="false" Text='<%# Eval("TC_RECORD_ID1") %>' />
                                 <asp:Label ID="lblTCRecordID2" runat="server" Visible="false" Text='<%# Eval("TC_RECORD_ID2") %>' />
                                 <asp:Label ID="lblTCRecordID3" runat="server" Visible="false" Text='<%# Eval("TC_RECORD_ID3") %>' />
+                                <asp:Label ID="lblTCRecordID4" runat="server" Visible="false" Text='<%# Eval("TC_RECORD_ID4") %>' />
+                                <asp:Label ID="lblTCRecordID5" runat="server" Visible="false" Text='<%# Eval("TC_RECORD_ID5") %>' />
+
 
                                 <asp:Label ID="lblTCStatusID1" runat="server" Visible="false" Text='<%# Eval("STATUS_ID1") %>' />
                                 <asp:Label ID="lblTCStatusID2" runat="server" Visible="false" Text='<%# Eval("STATUS_ID2") %>' />
                                 <asp:Label ID="lblTCStatusID3" runat="server" Visible="false" Text='<%# Eval("STATUS_ID3") %>' />
+                                <asp:Label ID="lblTCStatusID4" runat="server" Visible="false" Text='<%# Eval("STATUS_ID4") %>' />
+                                <asp:Label ID="lblTCStatusID5" runat="server" Visible="false" Text='<%# Eval("STATUS_ID5") %>' />
+
+
 
                                 <asp:Label ID="lblTCAttachment1" runat="server" Visible="false" Text='<%# Eval("TC_ATTACHMENT_NAME1") %>' />
                                 <asp:Label ID="lblTCAttachment2" runat="server" Visible="false" Text='<%# Eval("TC_ATTACHMENT_NAME2") %>' />
                                 <asp:Label ID="lblTCAttachment3" runat="server" Visible="false" Text='<%# Eval("TC_ATTACHMENT_NAME3") %>' />
+                                <asp:Label ID="lblTCAttachment4" runat="server" Visible="false" Text='<%# Eval("TC_ATTACHMENT_NAME4") %>' />
+                                <asp:Label ID="lblTCAttachment5" runat="server" Visible="false" Text='<%# Eval("TC_ATTACHMENT_NAME5") %>' />
+
+
 
                                 <asp:Label ID="lblAssignedToID1" runat="server" Visible="false" Text='<%# Eval("ASSIGNED_TO_ID1") %>' />
                                 <asp:Label ID="lblAssignedToID2" runat="server" Visible="false" Text='<%# Eval("ASSIGNED_TO_ID2") %>' />
                                 <asp:Label ID="lblAssignedToID3" runat="server" Visible="false" Text='<%# Eval("ASSIGNED_TO_ID3") %>' />
+                                <asp:Label ID="lblAssignedToID4" runat="server" Visible="false" Text='<%# Eval("ASSIGNED_TO_ID4") %>' />
+                                <asp:Label ID="lblAssignedToID5" runat="server" Visible="false" Text='<%# Eval("ASSIGNED_TO_ID5") %>' />
+
+
 
                                 <asp:Label ID="lblTCSeqNo1" runat="server" Visible="false" Text='<%# Eval("TC_SEQ_NO1") %>' />
                                 <asp:Label ID="lblTCSeqNo2" runat="server" Visible="false" Text='<%# Eval("TC_SEQ_NO2") %>' />
                                 <asp:Label ID="lblTCSeqNo3" runat="server" Visible="false" Text='<%# Eval("TC_SEQ_NO3") %>' />
+                                <asp:Label ID="lblTCSeqNo4" runat="server" Visible="false" Text='<%# Eval("TC_SEQ_NO4") %>' />
+                                <asp:Label ID="lblTCSeqNo5" runat="server" Visible="false" Text='<%# Eval("TC_SEQ_NO5") %>' />
+
+
 
                                 <asp:Label ID="lblTC1IdentificationReferenceNo" runat="server" Visible="false" Text='<%# Eval("IDENTIFICATION_REFERENCE_NO1") %>' />
                                 <asp:Label ID="lblTC2IdentificationReferenceNo" runat="server" Visible="false" Text='<%# Eval("IDENTIFICATION_REFERENCE_NO2") %>' />
                                 <asp:Label ID="lblTC3IdentificationReferenceNo" runat="server" Visible="false" Text='<%# Eval("IDENTIFICATION_REFERENCE_NO3") %>' />
+                                <asp:Label ID="lblTC4IdentificationReferenceNo" runat="server" Visible="false" Text='<%# Eval("IDENTIFICATION_REFERENCE_NO4") %>' />
+                                <asp:Label ID="lblTC5IdentificationReferenceNo" runat="server" Visible="false" Text='<%# Eval("IDENTIFICATION_REFERENCE_NO5") %>' />
+
+
 
                                 <asp:Label ID="lblUploadedRemarks1" runat="server" Visible="false" Text='<%# Eval("UPLOADED_REMARKS1") %>' />
                                 <asp:Label ID="lblUploadedRemarks2" runat="server" Visible="false" Text='<%# Eval("UPLOADED_REMARKS2") %>' />
                                 <asp:Label ID="lblUploadedRemarks3" runat="server" Visible="false" Text='<%# Eval("UPLOADED_REMARKS3") %>' />
+                                <asp:Label ID="lblUploadedRemarks4" runat="server" Visible="false" Text='<%# Eval("UPLOADED_REMARKS4") %>' />
+                                <asp:Label ID="lblUploadedRemarks5" runat="server" Visible="false" Text='<%# Eval("UPLOADED_REMARKS5") %>' />
+
+
 
                                 <asp:Label ID="lblAcceptedRemarks1" runat="server" Visible="false" Text='<%# Eval("ACCEPTED_REMARKS1") %>' />
                                 <asp:Label ID="lblAcceptedRemarks2" runat="server" Visible="false" Text='<%# Eval("ACCEPTED_REMARKS2") %>' />
                                 <asp:Label ID="lblAcceptedRemarks3" runat="server" Visible="false" Text='<%# Eval("ACCEPTED_REMARKS3") %>' />
+                                <asp:Label ID="lblAcceptedRemarks4" runat="server" Visible="false" Text='<%# Eval("ACCEPTED_REMARKS4") %>' />
+                                <asp:Label ID="lblAcceptedRemarks5" runat="server" Visible="false" Text='<%# Eval("ACCEPTED_REMARKS5") %>' />
+
+
 
                                 <asp:Label ID="lblRejectedRemarks1" runat="server" Visible="false" Text='<%# Eval("REJECTED_REMARKS1") %>' />
                                 <asp:Label ID="lblRejectedRemarks2" runat="server" Visible="false" Text='<%# Eval("REJECTED_REMARKS2") %>' />
                                 <asp:Label ID="lblRejectedRemarks3" runat="server" Visible="false" Text='<%# Eval("REJECTED_REMARKS3") %>' />
+                                <asp:Label ID="lblRejectedRemarks4" runat="server" Visible="false" Text='<%# Eval("REJECTED_REMARKS4") %>' />
+                                <asp:Label ID="lblRejectedRemarks5" runat="server" Visible="false" Text='<%# Eval("REJECTED_REMARKS5") %>' />
 
 
 
@@ -1319,6 +1366,8 @@
                                 </table>
                             </asp:Panel>
 
+
+
                             <label>Assigned To (TC1):</label>
                             <table width="100%">
                                 <tr>
@@ -1519,6 +1568,182 @@
 
                             <label>Identification Reference No. (TC3):</label>
                             <asp:TextBox ID="txtTC3IdentificationReferenceNo" runat="server"
+                                CssClass="form-control"
+                                TextMode="MultiLine" Rows="2" />
+                        </fieldset>
+                    </div>
+                </div>
+
+
+                <div class="form-grid form-grid-2">
+
+                    <div class="full-width">
+
+                        <fieldset class="form-card">
+                            <legend>TC4</legend>
+
+                            <asp:Label ID="lblAttachOrViewTxtTC4" runat="server" Text="Attach " />(TC4):
+                            <asp:Panel ID="pnlViewTC4" runat="server" Visible="false">
+                                <table width="100%">
+                                    <tr>
+                                        <td style="width: 75%;">
+                                            <asp:HiddenField ID="hdRemovedTC4ID" runat="server" Value="0" />
+                                            <asp:HiddenField ID="hdTC4SeqNo" runat="server" Value="0" />
+                                            <asp:HiddenField ID="hdTC4ToView" runat="server" Value="0" />
+                                            <asp:TextBox ID="txtTC4ToView" runat="server"
+                                                Enabled="false"
+                                                CssClass="form-control" />
+                                        </td>
+                                        <td>&nbsp;</td>
+                                        <td style="width: 10%;">
+                                            <asp:ImageButton ID="imgBtnViewTC4ToView" runat="server" Height="30px" Width="30px"
+                                                ImageUrl="~/Images/viewdetails.png" OnClick="imgBtnViewTC4ToView_Click" ToolTip="View" />
+                                        </td>
+                                        <td style="width: 10%;">
+                                            <asp:ImageButton ID="imgBtnRemoveTC4ToView" runat="server" Height="25px" Width="25px"
+                                                ImageUrl="~/Images/NEWICONS/Deleted01.png" OnClick="imgBtnRemoveTC4ToView_Click" ToolTip="Remove" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </asp:Panel>
+                            <asp:Panel ID="pnlUploadTC4ToUpload" runat="server" Visible="true">
+                                <table width="100%">
+                                    <tr>
+                                        <td style="width: 90%;">
+                                            <asp:HiddenField ID="hdFileTC4ToUpload" runat="server" Value="0" />
+                                            <table width1="100%">
+                                                <tr>
+                                                    <td>
+                                                        <asp:FileUpload ID="fileTC4ToUpload" runat="server"
+                                                            CssClass="form-control"
+                                                            BorderStyle="Groove" />
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div id="divfileTC4ToUpload" style="display: none;">
+                                                            <asp:Label ID="lblfileTC4ToUpload" runat="server" ForeColor="Red" />
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                        <td style="width: 10%;">
+                                            <asp:ImageButton ID="imgBtnUndofileTC4ToUpload" runat="server" Height="30px" Width="30px"
+                                                ImageUrl="~/Images/LOT/undo2.png" OnClick="imgBtnUndofileTC4ToUpload_Click" ToolTip="Undo" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </asp:Panel>
+
+                            <label>Assigned To (TC4):</label>
+                            <table width="100%">
+                                <tr>
+                                    <td style="width: 90%;">
+                                        <asp:DropDownList ID="ddlTC4TeamToUpload" runat="server"
+                                            CssClass="form-control" />
+                                    </td>
+                                    <td>
+                                        <asp:ImageButton ID="imgBtnStatus4" Height="50px" Width="50px" runat="server" Enabled="false" />
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <label>Remarks (TC4):</label>
+                            <asp:TextBox ID="txtTC4RemarksToUpload" runat="server"
+                                CssClass="form-control"
+                                TextMode="MultiLine" Rows="2" />
+
+                            <label>Identification Reference No. (TC4):</label>
+                            <asp:TextBox ID="txtTC4IdentificationReferenceNo" runat="server"
+                                CssClass="form-control"
+                                TextMode="MultiLine" Rows="2" />
+                        </fieldset>
+                    </div>
+                </div>
+
+
+                <div class="form-grid form-grid-2">
+
+                    <div class="full-width">
+
+                        <fieldset class="form-card">
+                            <legend>TC5</legend>
+
+                            <asp:Label ID="lblAttachOrViewTxtTC5" runat="server" Text="Attach " />(TC5):
+                            <asp:Panel ID="pnlViewTC5" runat="server" Visible="false">
+                                <table width="100%">
+                                    <tr>
+                                        <td style="width: 75%;">
+                                            <asp:HiddenField ID="hdRemovedTC5ID" runat="server" Value="0" />
+                                            <asp:HiddenField ID="hdTC5SeqNo" runat="server" Value="0" />
+                                            <asp:HiddenField ID="hdTC5ToView" runat="server" Value="0" />
+                                            <asp:TextBox ID="txtTC5ToView" runat="server"
+                                                Enabled="false"
+                                                CssClass="form-control" />
+                                        </td>
+                                        <td>&nbsp;</td>
+                                        <td style="width: 10%;">
+                                            <asp:ImageButton ID="imgBtnViewTC5ToView" runat="server" Height="30px" Width="30px"
+                                                ImageUrl="~/Images/viewdetails.png" OnClick="imgBtnViewTC5ToView_Click" ToolTip="View" />
+                                        </td>
+                                        <td style="width: 10%;">
+                                            <asp:ImageButton ID="imgBtnRemoveTC5ToView" runat="server" Height="25px" Width="25px"
+                                                ImageUrl="~/Images/NEWICONS/Deleted01.png" OnClick="imgBtnRemoveTC5ToView_Click" ToolTip="Remove" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </asp:Panel>
+                            <asp:Panel ID="pnlUploadTC5ToUpload" runat="server" Visible="true">
+                                <table width="100%">
+                                    <tr>
+                                        <td style="width: 90%;">
+                                            <asp:HiddenField ID="hdFileTC5ToUpload" runat="server" Value="0" />
+                                            <table width1="100%">
+                                                <tr>
+                                                    <td>
+                                                        <asp:FileUpload ID="fileTC5ToUpload" runat="server"
+                                                            CssClass="form-control"
+                                                            BorderStyle="Groove" />
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div id="divfileTC5ToUpload" style="display: none;">
+                                                            <asp:Label ID="lblfileTC5ToUpload" runat="server" ForeColor="Red" />
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                        <td style="width: 10%;">
+                                            <asp:ImageButton ID="imgBtnUndofileTC5ToUpload" runat="server" Height="30px" Width="30px"
+                                                ImageUrl="~/Images/LOT/undo2.png" OnClick="imgBtnUndofileTC5ToUpload_Click" ToolTip="Undo" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </asp:Panel>
+
+                            <label>Assigned To (TC5):</label>
+                            <table width="100%">
+                                <tr>
+                                    <td style="width: 90%;">
+                                        <asp:DropDownList ID="ddlTC5TeamToUpload" runat="server"
+                                            CssClass="form-control" />
+                                    </td>
+                                    <td>
+                                        <asp:ImageButton ID="imgBtnStatus5" Height="50px" Width="50px" runat="server" Enabled="false" />
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <label>Remarks (TC5):</label>
+                            <asp:TextBox ID="txtTC5RemarksToUpload" runat="server"
+                                CssClass="form-control"
+                                TextMode="MultiLine" Rows="2" />
+
+                            <label>Identification Reference No. (TC5):</label>
+                            <asp:TextBox ID="txtTC5IdentificationReferenceNo" runat="server"
                                 CssClass="form-control"
                                 TextMode="MultiLine" Rows="2" />
                         </fieldset>

@@ -95,6 +95,49 @@ public class TCHtmlForPDF
     string RejectedOn3 = string.Empty;
 
 
+    string Status4 = string.Empty;
+    string FileName4 = string.Empty;
+    string AssignedTo4 = string.Empty;
+    string IdentidficationReference4 = string.Empty;
+
+    int tcRecordID4 = 0;
+    int UploadedByID4 = 0;
+    string UploadedRemarks4 = string.Empty;
+    string UploadedBy4 = string.Empty;
+    string UploadedOn4 = string.Empty;
+
+    int AcceptedByID4 = 0;
+    string AcceptedRemarks4 = string.Empty;
+    string AcceptedBy4 = string.Empty;
+    string AcceptedOn4 = string.Empty;
+
+    int RejectedByID4 = 0;
+    string RejectedRemarks4 = string.Empty;
+    string RejectedBy4 = string.Empty;
+    string RejectedOn4 = string.Empty;
+
+
+    string Status5 = string.Empty;
+    string FileName5 = string.Empty;
+    string AssignedTo5 = string.Empty;
+    string IdentidficationReference5 = string.Empty;
+
+    int tcRecordID5 = 0;
+    int UploadedByID5 = 0;
+    string UploadedRemarks5 = string.Empty;
+    string UploadedBy5 = string.Empty;
+    string UploadedOn5 = string.Empty;
+
+    int AcceptedByID5 = 0;
+    string AcceptedRemarks5 = string.Empty;
+    string AcceptedBy5 = string.Empty;
+    string AcceptedOn5 = string.Empty;
+
+    int RejectedByID5 = 0;
+    string RejectedRemarks5 = string.Empty;
+    string RejectedBy5 = string.Empty;
+    string RejectedOn5 = string.Empty;
+
 
 
     public string GetHtmlForPDF(DataTable dtTC)
@@ -155,6 +198,8 @@ public class TCHtmlForPDF
             RejectedBy2 = string.Empty;
             RejectedOn2 = string.Empty;
 
+
+
             Status3 = string.Empty;
             FileName3 = string.Empty;
             AssignedTo3 = string.Empty;
@@ -175,6 +220,51 @@ public class TCHtmlForPDF
             RejectedRemarks3 = string.Empty;
             RejectedBy3 = string.Empty;
             RejectedOn3 = string.Empty;
+
+
+
+            Status4 = string.Empty;
+            FileName4 = string.Empty;
+            AssignedTo4 = string.Empty;
+            IdentidficationReference4 = string.Empty;
+
+            tcRecordID4 = 0;
+            UploadedByID4 = 0;
+            UploadedRemarks4 = string.Empty;
+            UploadedBy4 = string.Empty;
+            UploadedOn4 = string.Empty;
+
+            AcceptedByID4 = 0;
+            AcceptedRemarks4 = string.Empty;
+            AcceptedBy4 = string.Empty;
+            AcceptedOn4 = string.Empty;
+
+            RejectedByID4 = 0;
+            RejectedRemarks4 = string.Empty;
+            RejectedBy4 = string.Empty;
+            RejectedOn4 = string.Empty;
+
+
+            Status5 = string.Empty;
+            FileName5 = string.Empty;
+            AssignedTo5 = string.Empty;
+            IdentidficationReference5 = string.Empty;
+
+            tcRecordID5 = 0;
+            UploadedByID5 = 0;
+            UploadedRemarks5 = string.Empty;
+            UploadedBy5 = string.Empty;
+            UploadedOn5 = string.Empty;
+
+            AcceptedByID5 = 0;
+            AcceptedRemarks5 = string.Empty;
+            AcceptedBy5 = string.Empty;
+            AcceptedOn5 = string.Empty;
+
+            RejectedByID5 = 0;
+            RejectedRemarks5 = string.Empty;
+            RejectedBy5 = string.Empty;
+            RejectedOn5 = string.Empty;
 
 
             string htmlText = string.Empty;
@@ -318,6 +408,8 @@ public class TCHtmlForPDF
                 if (dtTC.Rows[0]["REJECTED_ON2"] != DBNull.Value)
                     RejectedOn2 = Convert.ToString(dtTC.Rows[0]["REJECTED_ON2"]).Trim();
 
+               
+                
                 if (dtTC.Rows[0]["TC_RECORD_ID3"] != DBNull.Value)
                     tcRecordID3 = Convert.ToInt32(dtTC.Rows[0]["TC_RECORD_ID3"]);
 
@@ -371,6 +463,109 @@ public class TCHtmlForPDF
 
 
 
+
+                if (dtTC.Rows[0]["TC_RECORD_ID4"] != DBNull.Value)
+                    tcRecordID4 = Convert.ToInt32(dtTC.Rows[0]["TC_RECORD_ID4"]);
+
+                if (dtTC.Rows[0]["STATUS_NAME4"] != DBNull.Value)
+                    Status4 = Convert.ToString(dtTC.Rows[0]["STATUS_NAME4"]).Trim();
+
+                if (dtTC.Rows[0]["TC_ATTACHMENT_NAME4"] != DBNull.Value)
+                    FileName4 = Convert.ToString(dtTC.Rows[0]["TC_ATTACHMENT_NAME4"]).Trim();
+
+                if (dtTC.Rows[0]["ASSIGNED_TO4"] != DBNull.Value)
+                    AssignedTo4 = Convert.ToString(dtTC.Rows[0]["ASSIGNED_TO4"]).Trim();
+
+                if (dtTC.Rows[0]["IDENTIFICATION_REFERENCE_NO4"] != DBNull.Value)
+                    IdentidficationReference4 = Convert.ToString(dtTC.Rows[0]["IDENTIFICATION_REFERENCE_NO4"]).Trim();
+
+                if (dtTC.Rows[0]["UPLOADED_BY_ID4"] != DBNull.Value)
+                    UploadedByID4 = Convert.ToInt32(dtTC.Rows[0]["UPLOADED_BY_ID4"]);
+
+                if (dtTC.Rows[0]["UPLOADED_REMARKS4"] != DBNull.Value)
+                    UploadedRemarks4 = Convert.ToString(dtTC.Rows[0]["UPLOADED_REMARKS4"]).Trim();
+
+                if (dtTC.Rows[0]["UPLOADED_BY4"] != DBNull.Value)
+                    UploadedBy4 = Convert.ToString(dtTC.Rows[0]["UPLOADED_BY4"]).Trim();
+
+                if (dtTC.Rows[0]["UPLOADED_ON4"] != DBNull.Value)
+                    UploadedOn4 = Convert.ToString(dtTC.Rows[0]["UPLOADED_ON4"]).Trim();
+
+                if (dtTC.Rows[0]["ACCEPTED_BY_ID4"] != DBNull.Value)
+                    AcceptedByID4 = Convert.ToInt32(dtTC.Rows[0]["ACCEPTED_BY_ID4"]);
+
+                if (dtTC.Rows[0]["ACCEPTED_REMARKS4"] != DBNull.Value)
+                    AcceptedRemarks4 = Convert.ToString(dtTC.Rows[0]["ACCEPTED_REMARKS4"]).Trim();
+
+                if (dtTC.Rows[0]["ACCEPTED_BY4"] != DBNull.Value)
+                    AcceptedBy4 = Convert.ToString(dtTC.Rows[0]["ACCEPTED_BY4"]).Trim();
+
+                if (dtTC.Rows[0]["ACCEPTED_ON4"] != DBNull.Value)
+                    AcceptedOn4 = Convert.ToString(dtTC.Rows[0]["ACCEPTED_ON4"]).Trim();
+
+                if (dtTC.Rows[0]["REJECTED_BY_ID4"] != DBNull.Value)
+                    RejectedByID4 = Convert.ToInt32(dtTC.Rows[0]["REJECTED_BY_ID4"]);
+
+                if (dtTC.Rows[0]["REJECTED_REMARKS4"] != DBNull.Value)
+                    RejectedRemarks4 = Convert.ToString(dtTC.Rows[0]["REJECTED_REMARKS4"]).Trim();
+
+                if (dtTC.Rows[0]["REJECTED_BY4"] != DBNull.Value)
+                    RejectedBy4 = Convert.ToString(dtTC.Rows[0]["REJECTED_BY4"]).Trim();
+
+                if (dtTC.Rows[0]["REJECTED_ON4"] != DBNull.Value)
+                    RejectedOn4 = Convert.ToString(dtTC.Rows[0]["REJECTED_ON4"]).Trim();
+
+
+                if (dtTC.Rows[0]["TC_RECORD_ID5"] != DBNull.Value)
+                    tcRecordID5 = Convert.ToInt32(dtTC.Rows[0]["TC_RECORD_ID5"]);
+
+                if (dtTC.Rows[0]["STATUS_NAME5"] != DBNull.Value)
+                    Status5 = Convert.ToString(dtTC.Rows[0]["STATUS_NAME5"]).Trim();
+
+                if (dtTC.Rows[0]["TC_ATTACHMENT_NAME5"] != DBNull.Value)
+                    FileName5 = Convert.ToString(dtTC.Rows[0]["TC_ATTACHMENT_NAME5"]).Trim();
+
+                if (dtTC.Rows[0]["ASSIGNED_TO5"] != DBNull.Value)
+                    AssignedTo5 = Convert.ToString(dtTC.Rows[0]["ASSIGNED_TO5"]).Trim();
+
+                if (dtTC.Rows[0]["IDENTIFICATION_REFERENCE_NO5"] != DBNull.Value)
+                    IdentidficationReference5 = Convert.ToString(dtTC.Rows[0]["IDENTIFICATION_REFERENCE_NO5"]).Trim();
+
+                if (dtTC.Rows[0]["UPLOADED_BY_ID5"] != DBNull.Value)
+                    UploadedByID5 = Convert.ToInt32(dtTC.Rows[0]["UPLOADED_BY_ID5"]);
+
+                if (dtTC.Rows[0]["UPLOADED_REMARKS5"] != DBNull.Value)
+                    UploadedRemarks5 = Convert.ToString(dtTC.Rows[0]["UPLOADED_REMARKS5"]).Trim();
+
+                if (dtTC.Rows[0]["UPLOADED_BY5"] != DBNull.Value)
+                    UploadedBy5 = Convert.ToString(dtTC.Rows[0]["UPLOADED_BY5"]).Trim();
+
+                if (dtTC.Rows[0]["UPLOADED_ON5"] != DBNull.Value)
+                    UploadedOn5 = Convert.ToString(dtTC.Rows[0]["UPLOADED_ON5"]).Trim();
+
+                if (dtTC.Rows[0]["ACCEPTED_BY_ID5"] != DBNull.Value)
+                    AcceptedByID5 = Convert.ToInt32(dtTC.Rows[0]["ACCEPTED_BY_ID5"]);
+
+                if (dtTC.Rows[0]["ACCEPTED_REMARKS5"] != DBNull.Value)
+                    AcceptedRemarks5 = Convert.ToString(dtTC.Rows[0]["ACCEPTED_REMARKS5"]).Trim();
+
+                if (dtTC.Rows[0]["ACCEPTED_BY5"] != DBNull.Value)
+                    AcceptedBy5 = Convert.ToString(dtTC.Rows[0]["ACCEPTED_BY5"]).Trim();
+
+                if (dtTC.Rows[0]["ACCEPTED_ON5"] != DBNull.Value)
+                    AcceptedOn5 = Convert.ToString(dtTC.Rows[0]["ACCEPTED_ON5"]).Trim();
+
+                if (dtTC.Rows[0]["REJECTED_BY_ID5"] != DBNull.Value)
+                    RejectedByID5 = Convert.ToInt32(dtTC.Rows[0]["REJECTED_BY_ID5"]);
+
+                if (dtTC.Rows[0]["REJECTED_REMARKS5"] != DBNull.Value)
+                    RejectedRemarks5 = Convert.ToString(dtTC.Rows[0]["REJECTED_REMARKS5"]).Trim();
+
+                if (dtTC.Rows[0]["REJECTED_BY5"] != DBNull.Value)
+                    RejectedBy5 = Convert.ToString(dtTC.Rows[0]["REJECTED_BY5"]).Trim();
+
+                if (dtTC.Rows[0]["REJECTED_ON5"] != DBNull.Value)
+                    RejectedOn5 = Convert.ToString(dtTC.Rows[0]["REJECTED_ON5"]).Trim();
 
 
 
@@ -505,7 +700,6 @@ public class TCHtmlForPDF
                         sb.Append("<hr class='hrsignatories' />\n");
                     }
                 }
-
 
                 if (tcRecordID2 > 0)
                 {
@@ -698,6 +892,197 @@ public class TCHtmlForPDF
                     }
                 }
 
+                if (tcRecordID4 > 0)
+                {
+                    sb.Append("<h3 class='header2'><u>TC-04</u></h3>\n");
+                    sb.Append("<table class='tblheader'>\n");
+                    sb.Append("<tr>\n");
+                    sb.Append("<td class='td1header'>Status:</td>\n");
+                    sb.Append("<td class='td2header'>{#Status4#}</td>\n");
+                    sb.Append("<td class='td1header'>File Name:</td>\n");
+                    sb.Append("<td class='td2header'>{#FileName4#}</td>\n");
+                    sb.Append("</tr>\n");
+                    sb.Append("<tr>\n");
+                    sb.Append("<td class='td1header'>Assigned To:</td>\n");
+                    sb.Append("<td class='td2header'>{#AssignedTo4#}</td>\n");
+                    sb.Append("<td class='td1header'>Identidfication Reference:</td>\n");
+                    sb.Append("<td class='td2header'>{#IdentidficationReference4#}</td>\n");
+                    sb.Append("</tr>\n");
+                    sb.Append("</table>\n");
+
+                    sb.Append("<hr class='hrsignatories' />\n");
+
+                    if (UploadedByID4 > 0)
+                    {
+                        sb.Append("<fieldset class='pdffieldset'>\n");
+                        sb.Append("<legend class='pdflegend'>Uploaded</legend>\n");
+                        sb.Append("<table class='tblsignatories'>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td colspan='3'>Uploaded Remarks:</td>\n");
+                        sb.Append("<td colspan='3'>&nbsp;</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td colspan='4'>{#UploadedRemarks4#}</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("<tr><td colspan='4'>&nbsp;</td></tr>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td class='tdsignatories1'>Uploaded By:</td>\n");
+                        sb.Append("<td class='tdsignatories2'>{#UploadedBy4#}</td>\n");
+                        sb.Append("<td class='tdsignatories1'>Uploaded On:</td>\n");
+                        sb.Append("<td class='tdsignatories2'>{#UploadedOn4#}</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("</table>\n");
+                        sb.Append("</fieldset>\n");
+
+                        sb.Append("<hr class='hrsignatories' />\n");
+                    }
+
+                    if (AcceptedByID4 > 0)
+                    {
+                        sb.Append("<fieldset class='pdffieldset'>\n");
+                        sb.Append("<legend class='pdflegend'>Accepted</legend>\n");
+                        sb.Append("<table class='tblsignatories'>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td colspan='3'>Accepted Remarks:</td>\n");
+                        sb.Append("<td colspan='3'>&nbsp;</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td colspan='4'>{#AcceptedRemarks4#}</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("<tr><td colspan='4'>&nbsp;</td></tr>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td class='tdsignatories1'>Accepted By:</td>\n");
+                        sb.Append("<td class='tdsignatories2'>{#AcceptedBy4#}</td>\n");
+                        sb.Append("<td class='tdsignatories1'>Accepted On:</td>\n");
+                        sb.Append("<td class='tdsignatories2'>{#AcceptedOn4#}</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("</table>\n");
+                        sb.Append("</fieldset>\n");
+
+                        sb.Append("<hr class='hrsignatories' />\n");
+                    }
+
+                    if (RejectedByID4 > 0)
+                    {
+                        sb.Append("<fieldset class='pdffieldset'>\n");
+                        sb.Append("<legend class='pdflegend'>Rejected</legend>\n");
+                        sb.Append("<table class='tblsignatories'>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td colspan='3'>Rejected Remarks:</td>\n");
+                        sb.Append("<td colspan='3'>&nbsp;</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td colspan='4'>{#RejectedRemarks4#}</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("<tr><td colspan='4'>&nbsp;</td></tr>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td class='tdsignatories1'>Rejected By:</td>\n");
+                        sb.Append("<td class='tdsignatories2'>{#RejectedBy4#}</td>\n");
+                        sb.Append("<td class='tdsignatories1'>Rejected On:</td>\n");
+                        sb.Append("<td class='tdsignatories2'>{#RejectedOn4#}</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("</table>\n");
+                        sb.Append("</fieldset>\n");
+                        sb.Append("<hr class='hrsignatories' />\n");
+                    }
+                }
+
+                if (tcRecordID5 > 0)
+                {
+                    sb.Append("<h3 class='header2'><u>TC-05</u></h3>\n");
+                    sb.Append("<table class='tblheader'>\n");
+                    sb.Append("<tr>\n");
+                    sb.Append("<td class='td1header'>Status:</td>\n");
+                    sb.Append("<td class='td2header'>{#Status5#}</td>\n");
+                    sb.Append("<td class='td1header'>File Name:</td>\n");
+                    sb.Append("<td class='td2header'>{#FileName5#}</td>\n");
+                    sb.Append("</tr>\n");
+                    sb.Append("<tr>\n");
+                    sb.Append("<td class='td1header'>Assigned To:</td>\n");
+                    sb.Append("<td class='td2header'>{#AssignedTo5#}</td>\n");
+                    sb.Append("<td class='td1header'>Identidfication Reference:</td>\n");
+                    sb.Append("<td class='td2header'>{#IdentidficationReference5#}</td>\n");
+                    sb.Append("</tr>\n");
+                    sb.Append("</table>\n");
+
+                    sb.Append("<hr class='hrsignatories' />\n");
+
+                    if (UploadedByID5 > 0)
+                    {
+                        sb.Append("<fieldset class='pdffieldset'>\n");
+                        sb.Append("<legend class='pdflegend'>Uploaded</legend>\n");
+                        sb.Append("<table class='tblsignatories'>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td colspan='3'>Uploaded Remarks:</td>\n");
+                        sb.Append("<td colspan='3'>&nbsp;</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td colspan='4'>{#UploadedRemarks5#}</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("<tr><td colspan='4'>&nbsp;</td></tr>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td class='tdsignatories1'>Uploaded By:</td>\n");
+                        sb.Append("<td class='tdsignatories2'>{#UploadedBy5#}</td>\n");
+                        sb.Append("<td class='tdsignatories1'>Uploaded On:</td>\n");
+                        sb.Append("<td class='tdsignatories2'>{#UploadedOn5#}</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("</table>\n");
+                        sb.Append("</fieldset>\n");
+
+                        sb.Append("<hr class='hrsignatories' />\n");
+                    }
+
+                    if (AcceptedByID5 > 0)
+                    {
+                        sb.Append("<fieldset class='pdffieldset'>\n");
+                        sb.Append("<legend class='pdflegend'>Accepted</legend>\n");
+                        sb.Append("<table class='tblsignatories'>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td colspan='3'>Accepted Remarks:</td>\n");
+                        sb.Append("<td colspan='3'>&nbsp;</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td colspan='4'>{#AcceptedRemarks5#}</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("<tr><td colspan='4'>&nbsp;</td></tr>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td class='tdsignatories1'>Accepted By:</td>\n");
+                        sb.Append("<td class='tdsignatories2'>{#AcceptedBy5#}</td>\n");
+                        sb.Append("<td class='tdsignatories1'>Accepted On:</td>\n");
+                        sb.Append("<td class='tdsignatories2'>{#AcceptedOn5#}</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("</table>\n");
+                        sb.Append("</fieldset>\n");
+
+                        sb.Append("<hr class='hrsignatories' />\n");
+                    }
+
+                    if (RejectedByID5 > 0)
+                    {
+                        sb.Append("<fieldset class='pdffieldset'>\n");
+                        sb.Append("<legend class='pdflegend'>Rejected</legend>\n");
+                        sb.Append("<table class='tblsignatories'>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td colspan='3'>Rejected Remarks:</td>\n");
+                        sb.Append("<td colspan='3'>&nbsp;</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td colspan='4'>{#RejectedRemarks5#}</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("<tr><td colspan='4'>&nbsp;</td></tr>\n");
+                        sb.Append("<tr>\n");
+                        sb.Append("<td class='tdsignatories1'>Rejected By:</td>\n");
+                        sb.Append("<td class='tdsignatories2'>{#RejectedBy5#}</td>\n");
+                        sb.Append("<td class='tdsignatories1'>Rejected On:</td>\n");
+                        sb.Append("<td class='tdsignatories2'>{#RejectedOn5#}</td>\n");
+                        sb.Append("</tr>\n");
+                        sb.Append("</table>\n");
+                        sb.Append("</fieldset>\n");
+                        sb.Append("<hr class='hrsignatories' />\n");
+                    }
+                }
+
+
 
 
                 sb.Replace("{#PONo#}", PONo);
@@ -717,39 +1102,71 @@ public class TCHtmlForPDF
                 sb.Replace("{#IdentidficationReference1#}", IdentidficationReference1);
                 sb.Replace("{#UploadedRemarks1#}", UploadedRemarks1);
                 sb.Replace("{#UploadedBy1#}", UploadedBy1);
-                sb.Replace("{#UploadedOn1#}", UploadedOn1);                
+                sb.Replace("{#UploadedOn1#}", UploadedOn1);
                 sb.Replace("{#AcceptedRemarks1#}", AcceptedRemarks1);
                 sb.Replace("{#AcceptedBy1#}", AcceptedBy1);
-                sb.Replace("{#AcceptedOn1#}", AcceptedOn1);                
+                sb.Replace("{#AcceptedOn1#}", AcceptedOn1);
                 sb.Replace("{#RejectedRemarks1#}", RejectedRemarks1);
                 sb.Replace("{#RejectedBy1#}", RejectedBy1);
-                sb.Replace("{#RejectedOn1#}", RejectedOn1);                
+                sb.Replace("{#RejectedOn1#}", RejectedOn1);
                 sb.Replace("{#Status2#}", Status2);
                 sb.Replace("{#FileName2#}", FileName2);
                 sb.Replace("{#AssignedTo2#}", AssignedTo2);
-                sb.Replace("{#IdentidficationReference2#}", IdentidficationReference2);                
+                sb.Replace("{#IdentidficationReference2#}", IdentidficationReference2);
                 sb.Replace("{#UploadedRemarks2#}", UploadedRemarks2);
                 sb.Replace("{#UploadedBy2#}", UploadedBy2);
-                sb.Replace("{#UploadedOn2#}", UploadedOn2);                
+                sb.Replace("{#UploadedOn2#}", UploadedOn2);
                 sb.Replace("{#AcceptedRemarks2#}", AcceptedRemarks2);
                 sb.Replace("{#AcceptedBy2#}", AcceptedBy2);
-                sb.Replace("{#AcceptedOn2#}", AcceptedOn2);                
+                sb.Replace("{#AcceptedOn2#}", AcceptedOn2);
                 sb.Replace("{#RejectedRemarks2#}", RejectedRemarks2);
                 sb.Replace("{#RejectedBy2#}", RejectedBy2);
-                sb.Replace("{#RejectedOn2#}", RejectedOn2);                
+                sb.Replace("{#RejectedOn2#}", RejectedOn2);
+
+
                 sb.Replace("{#Status3#}", Status3);
                 sb.Replace("{#FileName3#}", FileName3);
                 sb.Replace("{#AssignedTo3#}", AssignedTo3);
-                sb.Replace("{#IdentidficationReference3#}", IdentidficationReference3);                
+                sb.Replace("{#IdentidficationReference3#}", IdentidficationReference3);
                 sb.Replace("{#UploadedRemarks3#}", UploadedRemarks3);
                 sb.Replace("{#UploadedBy3#}", UploadedBy3);
-                sb.Replace("{#UploadedOn3#}", UploadedOn3);                
+                sb.Replace("{#UploadedOn3#}", UploadedOn3);
                 sb.Replace("{#AcceptedRemarks3#}", AcceptedRemarks3);
                 sb.Replace("{#AcceptedBy3#}", AcceptedBy3);
-                sb.Replace("{#AcceptedOn3#}", AcceptedOn3);               
+                sb.Replace("{#AcceptedOn3#}", AcceptedOn3);
                 sb.Replace("{#RejectedRemarks3#}", RejectedRemarks3);
                 sb.Replace("{#RejectedBy3#}", RejectedBy3);
                 sb.Replace("{#RejectedOn3#}", RejectedOn3);
+
+
+                sb.Replace("{#Status4#}", Status4);
+                sb.Replace("{#FileName4#}", FileName4);
+                sb.Replace("{#AssignedTo4#}", AssignedTo4);
+                sb.Replace("{#IdentidficationReference4#}", IdentidficationReference4);
+                sb.Replace("{#UploadedRemarks4#}", UploadedRemarks4);
+                sb.Replace("{#UploadedBy4#}", UploadedBy4);
+                sb.Replace("{#UploadedOn4#}", UploadedOn4);
+                sb.Replace("{#AcceptedRemarks4#}", AcceptedRemarks4);
+                sb.Replace("{#AcceptedBy4#}", AcceptedBy4);
+                sb.Replace("{#AcceptedOn4#}", AcceptedOn4);
+                sb.Replace("{#RejectedRemarks4#}", RejectedRemarks4);
+                sb.Replace("{#RejectedBy4#}", RejectedBy4);
+                sb.Replace("{#RejectedOn4#}", RejectedOn4);
+
+
+                sb.Replace("{#Status5#}", Status5);
+                sb.Replace("{#FileName5#}", FileName5);
+                sb.Replace("{#AssignedTo5#}", AssignedTo5);
+                sb.Replace("{#IdentidficationReference5#}", IdentidficationReference5);
+                sb.Replace("{#UploadedRemarks5#}", UploadedRemarks5);
+                sb.Replace("{#UploadedBy5#}", UploadedBy5);
+                sb.Replace("{#UploadedOn5#}", UploadedOn5);
+                sb.Replace("{#AcceptedRemarks5#}", AcceptedRemarks5);
+                sb.Replace("{#AcceptedBy5#}", AcceptedBy5);
+                sb.Replace("{#AcceptedOn5#}", AcceptedOn5);
+                sb.Replace("{#RejectedRemarks5#}", RejectedRemarks5);
+                sb.Replace("{#RejectedBy5#}", RejectedBy5);
+                sb.Replace("{#RejectedOn5#}", RejectedOn5);
             }
 
             htmlText = sb.ToString();

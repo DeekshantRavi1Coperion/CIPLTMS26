@@ -385,6 +385,10 @@ namespace BAL
                            int poTC1RecordID, string tC1File, byte[] tC1FileBytes, string tC1remarks, int tC1employeeRecordID, int tC1SeqNo, int removedTC1ID, string TC1IdentificationReferenceNo,
                            int poTC2RecordID, string tC2File, byte[] tC2FileBytes, string tC2remarks, int tC2employeeRecordID, int tC2SeqNo, int removedTC2ID, string TC2IdentificationReferenceNo,
                            int poTC3RecordID, string tC3File, byte[] tC3FileBytes, string tC3remarks, int tC3employeeRecordID, int tC3SeqNo, int removedTC3ID, string TC3IdentificationReferenceNo,
+
+                           int poTC4RecordID, string tC4File, byte[] tC4FileBytes, string tC4remarks, int tC4employeeRecordID, int tC4SeqNo, int removedTC4ID, string TC4IdentificationReferenceNo,
+                           int poTC5RecordID, string tC5File, byte[] tC5FileBytes, string tC5remarks, int tC5employeeRecordID, int tC5SeqNo, int removedTC5ID, string TC5IdentificationReferenceNo,
+
                            int isCompleted, string isCompletedRemarks,
                            int createdBy)
         {
@@ -444,6 +448,42 @@ namespace BAL
             cmd.Parameters.AddWithValue("@tc3seqno", tC3SeqNo);
             cmd.Parameters.AddWithValue("@removedtc3id", removedTC3ID);
             cmd.Parameters.AddWithValue("@tc3identificationreferenceno", TC3IdentificationReferenceNo);
+
+
+
+
+
+            cmd.Parameters.AddWithValue("@potc4recordid", poTC4RecordID);
+
+            cmd.Parameters.AddWithValue("@tc4file", tC4File);
+            if (tC4FileBytes != null && !string.IsNullOrEmpty(tC4File))
+                cmd.Parameters.AddWithValue("@tc4filebytes", tC4FileBytes);
+            else
+                cmd.Parameters.AddWithValue("@tc4filebytes", System.Data.SqlTypes.SqlBinary.Null);
+
+            cmd.Parameters.AddWithValue("@tc4remarks", tC4remarks);
+            cmd.Parameters.AddWithValue("@tc4employeerecordid", tC4employeeRecordID);
+            cmd.Parameters.AddWithValue("@tc4seqno", tC4SeqNo);
+            cmd.Parameters.AddWithValue("@removedtc4id", removedTC4ID);
+            cmd.Parameters.AddWithValue("@tc4identificationreferenceno", TC4IdentificationReferenceNo);
+
+
+
+            cmd.Parameters.AddWithValue("@potc5recordid", poTC5RecordID);
+
+            cmd.Parameters.AddWithValue("@tc5file", tC5File);
+            if (tC5FileBytes != null && !string.IsNullOrEmpty(tC5File))
+                cmd.Parameters.AddWithValue("@tc5filebytes", tC5FileBytes);
+            else
+                cmd.Parameters.AddWithValue("@tc5filebytes", System.Data.SqlTypes.SqlBinary.Null);
+
+            cmd.Parameters.AddWithValue("@tc5remarks", tC5remarks);
+            cmd.Parameters.AddWithValue("@tc5employeerecordid", tC5employeeRecordID);
+            cmd.Parameters.AddWithValue("@tc5seqno", tC5SeqNo);
+            cmd.Parameters.AddWithValue("@removedtc5id", removedTC5ID);
+            cmd.Parameters.AddWithValue("@tc5identificationreferenceno", TC5IdentificationReferenceNo);
+
+
 
             cmd.Parameters.AddWithValue("@iscompleted", isCompleted);
             cmd.Parameters.AddWithValue("@iscompletedremarks", isCompletedRemarks);

@@ -25,7 +25,9 @@ public class TCAllStatusAndTypes
     {
         TC1 = 1,
         TC2 = 2,
-        TC3 = 3
+        TC3 = 3,
+        TC4 = 4,
+        TC5 = 5
     }
 
     public enum EnumMails
