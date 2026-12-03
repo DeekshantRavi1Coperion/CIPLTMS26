@@ -1087,3 +1087,33 @@ body.sidebar-resizing * {
 .app-layout > .sidebar {
     transition: width .22s ease, min-width .22s ease, max-width .22s ease, flex-basis .22s ease !important;
 }
+
+
+
+
+/*filter sidebar toggle*/
+/* =========================================
+   FILTER SIDEBAR TOGGLE
+   ========================================= */
+
+.filter-toggle {
+    flex: 0 0 38px;
+}
+
+/* Hide filter panel when collapsed */
+.page-layout.filter-collapsed > .filter-grid-container {
+    display: none !important;
+}
+
+/* Grid layout: allow GridView to occupy full width */
+.page-layout.filter-collapsed {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+    /* Flex layout support */
+    .page-layout.filter-collapsed > .employee-grid-container {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
