@@ -2739,9 +2739,8 @@
                     <asp:TextBox ID="txtRemarksToS" runat="server" CssClass="form-control" Rows="3" TextMode="MultiLine" />
                 </div>
 
-            </fieldset>
 
-            <div class="full-width button-group">
+                <div class="full-width button-group">
 
                 <label>Checker:</label>
                 <asp:DropDownList ID="ddlCheckerToS" runat="server" CssClass="form-control">
@@ -2756,6 +2755,8 @@
                     <asp:Label ID="lblUpdateMsg" runat="server" Font-Bold="True" Font-Size="Large" />
                 </asp:Panel>
             </div>
+
+            </fieldset>
         </div>
 
     </asp:Panel>
