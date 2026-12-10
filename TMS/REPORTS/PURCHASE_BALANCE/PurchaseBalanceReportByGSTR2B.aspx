@@ -628,23 +628,26 @@
                     <Columns>
 
                         <asp:BoundField DataField="POSTED_YEAR" HeaderText="Posted_Year" />
-                        <asp:BoundField DataField="POSTED_MONTH" HeaderText="Posted_Month" />
+                        <%--<asp:BoundField DataField="POSTED_MONTH" HeaderText="Posted_Month" />--%>
                         <asp:BoundField DataField="GSTR2B_GSTIN_OF_SUPPLIER" HeaderText="Gstr2B_Gstin_Of_Supplier" />
                         <asp:BoundField DataField="GSTR2B_VENDOR_CODE" HeaderText="Gstr2B_Vendor_Code" />
                         <asp:BoundField DataField="GSTR2B_VENDOR_NAME" HeaderText="Gstr2B_Vendor_Name" />
                         <asp:BoundField DataField="GSTR2B_INVOICE_NUMBER" HeaderText="Gstr2B_Invoice_Number" />
-                        <asp:BoundField DataField="GSTR2B_INVOICE_DATE" HeaderText="Gstr2B_Invoice_Date" />
-                        <asp:BoundField DataField="GSTR2B_TAXABLE_VALUE" HeaderText="Gstr2B_Taxable_Value" />
+                        <asp:BoundField DataField="B2B_INVOICE_DATE" HeaderText="B2B_Invoice_Date" />
+                        <asp:BoundField DataField="B2B_TAXABLE_VALUE" HeaderText="B2B_Taxable_Value" />
                         <asp:BoundField DataField="B2B_M1_GSTIN_OF_SUPPLIER" HeaderText="B2B_M1_Gstin_Of_Supplier" />
                         <asp:BoundField DataField="B2B_M1_INVOICE_NO" HeaderText="B2B_M1_Invoice_No" />
-                        <asp:BoundField DataField="B2B_M1_TAXABLE_VALUE" HeaderText="B2B_M1_Taxable_Value" />
+                        <asp:BoundField DataField="GST_M1_TAXABLE_VALUE" HeaderText="Gst_M1_Taxable_Value" />
                         <asp:BoundField DataField="B2B_M1_GST_INVOICE_NO_AMOUNT_MATCHED" HeaderText="B2B_M1_Gst_Invoice_No_Amount_Matched" />
                         <asp:BoundField DataField="B2B_M2_GSTIN_OF_SUPPLIER" HeaderText="B2B_M2_Gstin_Of_Supplier" />
-                        <asp:BoundField DataField="B2B_M2_INVOICE_DATE" HeaderText="B2B_M2_Invoice_Date" />
-                        <asp:BoundField DataField="B2B_M2_TAXABLE_VALUE" HeaderText="B2B_M2_Taxable_Value" />
+                        <asp:BoundField DataField="GST_M2_INVOICE_DATE" HeaderText="Gst_M2_Invoice_Date" />
+                        <asp:BoundField DataField="GST_M2_TAXABLE_VALUE" HeaderText="Gst_M2_Taxable_Value" />
                         <asp:BoundField DataField="B2B_M2_GST_INVOICE_DATE_AMOUNT_MATCHED" HeaderText="B2B_M2_Gst_Invoice_Date_Amount_Matched" />
                         <asp:BoundField DataField="FULLY_UNMATCHED_GSTIN" HeaderText="Fully_Unmatched_Gstin" />
-                        <asp:BoundField DataField="GSTIN_NOT_IN_GSTR2B" HeaderText="Gstin_Not_In_Gstr2B" />
+                        <asp:BoundField DataField="FULLY_UNMATCHED_FLAG" HeaderText="Fully_Unmatched_Flag" />
+                        <asp:BoundField DataField="MATCHED_UNMATCHED_FLAG" HeaderText="Matched_Unmatched_Flag" />
+                        <asp:BoundField DataField="GSTIN_NOT_IN_BOOKS" HeaderText="Gstin_Not_In_Books" />
+                        <asp:BoundField DataField="GSTIN_NOT_IN_BOOKS_FLAG" HeaderText="Gstin_Not_In_Books_Flag" />
 
                     </Columns>
                     <FooterStyle BackColor="#1C5E55" ForeColor="White" Font-Bold="True" />
