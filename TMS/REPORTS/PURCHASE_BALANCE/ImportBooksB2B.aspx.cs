@@ -274,7 +274,8 @@ public partial class REPORTS_PURCHASE_BALANCE_ImportBooksB2B : System.Web.UI.Pag
 
                         string GstinOfSupplier = GetSafeValue(csv, 0);
                         string InvoiceNumber = GetSafeValue(csv, 1);
-                        string InvoiceDate = GetSafeValue(csv, 2);
+                        //string InvoiceDate = GetSafeValue(csv, 2);
+                        string InvoiceDate = Utilities.GetFormattedDateGSTR(GetSafeValue(csv, 2));
                         string InvoiceValue = GetSafeValue(csv, 3);
                         string PlaceOfSupply = GetSafeValue(csv, 4);
                         string ReverseCharge = GetSafeValue(csv, 5);
