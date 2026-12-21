@@ -14865,5 +14865,27 @@ namespace BAL
         }
 
 
+
+        public DataSet GetVouchersListToDownload(DataTable voucherNosDt, int typeId)
+        {
+            DataSet ds = new DataSet();
+            string cipltmsconnectionstring = ConnectionString.GetCiplTMSCommonConn();
+            SqlConnection con = new SqlConnection(cipltmsconnectionstring);
+            SqlCommand cmd = new SqlCommand();
+            cmd.CommandText = "[dbVoucher].[sp_get_vouchers_docs_to_download]";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Connection = con;
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            
+            cmd.Parameters.AddWithValue("@TypeId", typeId);
+            cmd.Parameters.AddWithValue("@VoucherNo", voucherNosDt);
+
+            da.Fill(ds);
+            if (ds != null)
+                return ds;
+
+            return null;
+        }
+
     }
 }
