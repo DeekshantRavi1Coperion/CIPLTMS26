@@ -1925,9 +1925,16 @@
 
             </fieldset>
             <div class="full-width button-group">
+
+                <asp:Button ID="btnPreview" runat="server" Width="100%"
+                    Text="Preview" CssClass="button"
+                    OnClick="btnPreview_Click"
+                    OnClientClick="return ValidateAllForPreview();" />
+
                 <asp:Button ID="btnSave" runat="server" Width="100%"
                     Text="Save" CssClass="button"
-                    OnClick="btnSave_Click" OnClientClick="return ValidateAll();" />
+                    OnClick="btnSave_Click"
+                    OnClientClick="return ValidateAll();" />
             </div>
 
             <div class="full-width">
@@ -2019,7 +2026,8 @@
                                     AutoPostBack="true" OnSelectedIndexChanged="ddlLOTMainItemsToEdit_SelectedIndexChanged" />
                             </td>
                             <td style="width: 40%">
-                                <asp:DropDownList ID="ddlLOTMainSubitemsToEdit" runat="server" Width="100%" Height="26px"
+                                <asp:DropDownList ID="ddlLOTMainSubitemsToEdit" runat="server" 
+                                     CssClass="form-control"
                                     onblur="return ValidateLOTMainSubItems();" />
                             </td>
                         </tr>
@@ -2068,12 +2076,17 @@
                             <td>
                                 <asp:TextBox ID="txtRevNoTextToEdit"
                                     runat="server"
-                                    Width="100%"
+                                    CssClass="form-control"
                                     Text="00"
                                     onblur="return ValidateRevNo();"
                                     Enabled="false" />
                                 <asp:HiddenField ID="hdRevNoTextToEdit" runat="server" />
                                 <asp:HiddenField ID="hdRevNoTextOldToEdit" runat="server" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <asp:Label ID="lblRevNoToEditMsg" runat="server" ForeColor="Red" />
                             </td>
                         </tr>
                     </table>
@@ -2083,8 +2096,6 @@
                     <asp:TextBox ID="txtQuantityToEdit" runat="server"
                         CssClass="form-control"
                         onkeypress="return inNumberKey(this, event);" />
-
-                    <asp:Label ID="lblRevNoToEditMsg" runat="server" ForeColor="Red" />
 
                     <label>Category (For Factory)</label>
                     <asp:CheckBoxList ID="chkLstCategoryToEdit" runat="server" RepeatDirection="Horizontal" TextAlign="Right" Width="100%"
@@ -2466,7 +2477,7 @@
 
 
             <fieldset class="popup-grid-fieldset">
-            <%--<div class="popup-grid-container">--%>
+                <%--<div class="popup-grid-container">--%>
                 <div align="center">
                     <asp:Label ID="lblDMSDrawingNoListMsg" runat="server" />
                 </div>
@@ -2497,8 +2508,8 @@
                     <AlternatingRowStyle BackColor="White" />
                 </asp:GridView>
 
-            <%--</div>--%>
-                </fieldset>
+                <%--</div>--%>
+            </fieldset>
 
         </div>
     </asp:Panel>
@@ -2706,7 +2717,7 @@
             </div>
 
             <fieldset class="popup-grid-fieldset">
-            <%--<div class="popup-grid-container">--%>
+                <%--<div class="popup-grid-container">--%>
                 <asp:GridView
                     CssClass="popup-grid"
                     ID="gvSubitemsSI" runat="server" AutoGenerateColumns="False" CellPadding="4"
@@ -2821,8 +2832,8 @@
                 </asp:GridView>
 
 
-            <%--</div>--%>
-</fieldset>
+                <%--</div>--%>
+            </fieldset>
         </div>
 
         <%--</div>--%>

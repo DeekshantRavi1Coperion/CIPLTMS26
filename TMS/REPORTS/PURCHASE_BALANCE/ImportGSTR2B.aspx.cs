@@ -249,22 +249,26 @@ public partial class REPORTS_PURCHASE_BALANCE_ImportGSTR2B : System.Web.UI.Page
                         string formattedDate = "";
                         if (!string.IsNullOrEmpty(rawDate))
                         {
-                            if (rawDate.Contains("/"))
-                            {
-                                string[] parts1 = rawDate.Split('/');
-                                if (parts1.Length == 3)
-                                    formattedDate = parts1[2] + "-" + parts1[0] + "-" + parts1[1];
-                            }
-                            else if (rawDate.Contains("-"))
-                            {
-                                string[] parts2 = rawDate.Split('-');
-                                if (parts2.Length == 3)
-                                    formattedDate = parts2[0] + "-" + parts2[1] + "-" + parts2[2];
-                            }
+                            //if (rawDate.Contains("/"))
+                            //{
+                            //    string[] parts1 = rawDate.Split('/');
+                            //    if (parts1.Length == 3)
+                            //        formattedDate = parts1[2] + "-" + parts1[0] + "-" + parts1[1];
+                            //}
+                            //else if (rawDate.Contains("-"))
+                            //{
+                            //    string[] parts2 = rawDate.Split('-');
+                            //    if (parts2.Length == 3)
+                            //        formattedDate = parts2[0] + "-" + parts2[1] + "-" + parts2[2];
+                            //}
 
                             //string[] parts = rawDate.Contains("/") ? rawDate.Split('/') : rawDate.Split('-');
                             //if (parts.Length == 3)
                             //    formattedDate = parts[2] + "-" + parts[1] + "-" + parts[0];
+
+                            formattedDate = Utilities.GetFormattedDateGSTR(rawDate);
+
+
                         }
 
                         dr["SR_NO"] = count;

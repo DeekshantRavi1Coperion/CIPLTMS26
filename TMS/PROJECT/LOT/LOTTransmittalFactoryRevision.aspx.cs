@@ -2378,6 +2378,11 @@ public partial class PROJECT_LOT_LOTTransmittalFactoryRevision : System.Web.UI.P
 
 
 
+    protected void btnPreview_Click(object sender, EventArgs e)
+    {
+        PreviewLOTTransmittalToFactory();
+    }
+
     protected void btnSave_Click(object sender, EventArgs e)
     {
         SaveLOTLOTTransmittalToFactory();
@@ -3751,6 +3756,477 @@ public partial class PROJECT_LOT_LOTTransmittalFactoryRevision : System.Web.UI.P
     }
 
 
+
+
+    private void PreviewLOTTransmittalToFactory()
+    {
+        try
+        {
+            int LOTTFID = 0;
+            string LOTTFSubitemIDs = string.Empty;
+
+            #region TEMP DATATABLES
+
+            #region dtLOT
+
+            DataTable dtLOT = new DataTable();
+            dtLOT.Columns.Add("TF_NO", typeof(string));
+            dtLOT.Columns.Add("UNIT_NAME", typeof(string));
+            dtLOT.Columns.Add("DATE", typeof(string));
+            dtLOT.Columns.Add("CUSTOMER_CODE", typeof(string));
+            dtLOT.Columns.Add("CUSTOMER_NAME", typeof(string));
+            dtLOT.Columns.Add("JOB_NO", typeof(string));
+            dtLOT.Columns.Add("PO_NO", typeof(string));
+            dtLOT.Columns.Add("ITEM_NAME", typeof(string));
+
+            dtLOT.Columns.Add("OLD_LOT_TF_ID", typeof(int));
+            dtLOT.Columns.Add("OLD_TF_NO", typeof(string));
+
+            dtLOT.Columns.Add("OLD_CREATED_ON", typeof(string));
+
+            dtLOT.Columns.Add("IS_TRANSFERRED", typeof(string));
+            dtLOT.Columns.Add("TRANSFERRED_LOT_TF_ID", typeof(string));
+            dtLOT.Columns.Add("OLD_TRANSFERRED_TF_NO", typeof(string));
+            dtLOT.Columns.Add("OLD_TRANSFERRED_CREATED_ON", typeof(string));
+            dtLOT.Columns.Add("TRANSFERRED_REMARKS", typeof(string));
+
+            dtLOT.Columns.Add("LOT_CREATED_ON", typeof(string));
+
+
+            dtLOT.Columns.Add("IMP_NOTES", typeof(string));
+            dtLOT.Columns.Add("PE_ID", typeof(int));
+            dtLOT.Columns.Add("PE_NAME", typeof(string));
+            dtLOT.Columns.Add("PE_UD", typeof(string));
+            dtLOT.Columns.Add("PE_PD", typeof(string));
+            dtLOT.Columns.Add("PM_ID", typeof(int));
+            dtLOT.Columns.Add("PM_NAME", typeof(string));
+            dtLOT.Columns.Add("PM_UD", typeof(string));
+            dtLOT.Columns.Add("PM_PD", typeof(string));
+            dtLOT.Columns.Add("CREATED_BY_ID", typeof(int));
+            dtLOT.Columns.Add("CREATED_BY", typeof(string));
+            dtLOT.Columns.Add("STANDARD_DRAWING_NAME", typeof(string));
+            dtLOT.Columns.Add("STANDARD_DRAWING_SAVED_BY_ID", typeof(int));
+            dtLOT.Columns.Add("STANDARD_DRAWING_SAVED_BY", typeof(string));
+            dtLOT.Columns.Add("STANDARD_DRAWING_SAVED_ON", typeof(string));
+            dtLOT.Columns.Add("STANDARD_DRAWING_SAVED_REMARKS", typeof(string));
+            dtLOT.Columns.Add("FIRST_QUALITY_PERSON_ID", typeof(int));
+            dtLOT.Columns.Add("SECOND_QUALITY_PERSON_ID", typeof(int));
+            dtLOT.Columns.Add("FIRST_QUALITY_PERSON", typeof(string));
+            dtLOT.Columns.Add("SECOND_QUALITY_PERSON", typeof(string));
+
+
+            DataRow drLOT = dtLOT.NewRow();
+            drLOT["TF_NO"] = Convert.ToString(txtTFNoToEdit.Text);
+            drLOT["UNIT_NAME"] = Convert.ToString(ddlCompany.SelectedItem.Text);
+            drLOT["DATE"] = Convert.ToString(txtDateToEdit.Text);
+            drLOT["CUSTOMER_CODE"] = Convert.ToString(txtCustomerCodeToEdit.Text);
+            drLOT["CUSTOMER_NAME"] = Convert.ToString(txtCustomerNameToEdit.Text);
+            drLOT["JOB_NO"] = Convert.ToString(txtJOBNoToEdit.Text);
+            drLOT["PO_NO"] = Convert.ToString(txtPONoToEdit.Text);
+            drLOT["ITEM_NAME"] = Convert.ToString(txtItemNameToEdit.Text);
+
+            drLOT["OLD_LOT_TF_ID"] = 0;
+            drLOT["OLD_TF_NO"] = "";
+            drLOT["OLD_CREATED_ON"] = "";
+
+            drLOT["IS_TRANSFERRED"] = 0;
+            drLOT["TRANSFERRED_LOT_TF_ID"] = 0;
+            drLOT["OLD_TRANSFERRED_TF_NO"] = "";
+            drLOT["OLD_TRANSFERRED_CREATED_ON"] = "";
+            drLOT["TRANSFERRED_REMARKS"] = "";
+
+            drLOT["LOT_CREATED_ON"] = "";
+
+
+
+            drLOT["IMP_NOTES"] = Convert.ToString(txtNotesToEdit.Text).Replace(Environment.NewLine, " ");
+            drLOT["PE_ID"] = 0;
+            drLOT["PE_NAME"] = "";
+            drLOT["PE_UD"] = "";
+            drLOT["PE_PD"] = "";
+            drLOT["PM_ID"] = 0;
+            drLOT["PM_NAME"] = "";
+            drLOT["PM_UD"] = "";
+            drLOT["PM_PD"] = "";
+            drLOT["CREATED_BY_ID"] = Convert.ToInt32(Session["EMP_RECORD_ID"]);
+            drLOT["CREATED_BY"] = Convert.ToString(Session["EMPLOYEE_NAME"]);
+            drLOT["STANDARD_DRAWING_NAME"] = "";
+            drLOT["STANDARD_DRAWING_SAVED_BY_ID"] = 0;
+            drLOT["STANDARD_DRAWING_SAVED_BY"] = "";
+            drLOT["STANDARD_DRAWING_SAVED_ON"] = "";
+            drLOT["STANDARD_DRAWING_SAVED_REMARKS"] = "";
+            drLOT["FIRST_QUALITY_PERSON_ID"] = 0;
+            drLOT["SECOND_QUALITY_PERSON_ID"] = 0;
+            drLOT["FIRST_QUALITY_PERSON"] = "";
+            drLOT["SECOND_QUALITY_PERSON"] = "";
+
+            dtLOT.Rows.Add(drLOT);
+
+            #endregion
+
+
+            #region dtSubitems
+
+            DataTable dtSubitems = new DataTable();
+            dtSubitems.Columns.Add("RECORD_NO", typeof(string));
+            dtSubitems.Columns.Add("LOT_TF_SUBITEM_ID", typeof(int));
+            dtSubitems.Columns.Add("STATUS_ID", typeof(int));
+            dtSubitems.Columns.Add("LOT_TF_ID", typeof(int));
+            dtSubitems.Columns.Add("PRODUCTION_ORDER_NO", typeof(string));
+            dtSubitems.Columns.Add("EXPECTED_COMPLETION_DATE", typeof(string));
+            dtSubitems.Columns.Add("SUBITEM_DESC", typeof(string));
+            dtSubitems.Columns.Add("TAG_NO", typeof(string));
+            dtSubitems.Columns.Add("LOT_MAIN_SUBITEM_ID", typeof(int));
+            dtSubitems.Columns.Add("LOT_MAIN_SUBITEM", typeof(string));
+            dtSubitems.Columns.Add("LOT_MAIN_ITEM", typeof(string));
+            dtSubitems.Columns.Add("DRAWING_NO", typeof(string));
+
+            dtSubitems.Columns.Add("REVISION_NO", typeof(string));
+            dtSubitems.Columns.Add("REVISION_NO_TEXT", typeof(string));
+
+            dtSubitems.Columns.Add("CATEGORY", typeof(string));
+            dtSubitems.Columns.Add("QUANTITY", typeof(string));
+            dtSubitems.Columns.Add("PRODUCTION_MNGR_ID", typeof(int));
+            dtSubitems.Columns.Add("PRODUCTION_MNGR_NAME", typeof(string));
+            dtSubitems.Columns.Add("CREATED_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("CREATED_BY", typeof(string));
+            dtSubitems.Columns.Add("CREATED_ON", typeof(string));
+            dtSubitems.Columns.Add("APPROVED_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("APPROVED_BY", typeof(string));
+            dtSubitems.Columns.Add("APPROVED_ON", typeof(string));
+            dtSubitems.Columns.Add("APPROVED_REMARKS", typeof(string));
+            dtSubitems.Columns.Add("PLANNING_ACCEPTED_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("PLANNING_ACCEPTED_BY", typeof(string));
+            dtSubitems.Columns.Add("PLANNING_ACCEPTED_ON", typeof(string));
+            dtSubitems.Columns.Add("PLANNING_ACCEPTED_REMARKS", typeof(string));
+            dtSubitems.Columns.Add("FORWARDED_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("FORWARDED_BY", typeof(string));
+            dtSubitems.Columns.Add("FORWARDED_ON", typeof(string));
+            dtSubitems.Columns.Add("FORWARDED_REMARKS", typeof(string));
+            dtSubitems.Columns.Add("ACCEPTED_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("ACCEPTED_BY", typeof(string));
+            dtSubitems.Columns.Add("ACCEPTED_ON", typeof(string));
+            dtSubitems.Columns.Add("ACCEPTED_REMARKS", typeof(string));
+            dtSubitems.Columns.Add("QUALITY_ACCEPTED_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("QUALITY_ACCEPTED_BY", typeof(string));
+            dtSubitems.Columns.Add("QUALITY_ACCEPTED_ON", typeof(string));
+            dtSubitems.Columns.Add("QUALITY_ACCEPTED_REMARKS", typeof(string));
+            dtSubitems.Columns.Add("SENT_TO_INTL_INSP_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("SENT_TO_INTL_INSP_BY", typeof(string));
+            dtSubitems.Columns.Add("SENT_TO_INTL_INSP_ON", typeof(string));
+            dtSubitems.Columns.Add("SENT_TO_INTL_INSP_REMARKS", typeof(string));
+            dtSubitems.Columns.Add("QA_INTL_INSP_ACCEPTED_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("QA_INTL_INSP_ACCEPTED_BY", typeof(string));
+            dtSubitems.Columns.Add("QA_INTL_INSP_ACCEPTED_ON", typeof(string));
+            dtSubitems.Columns.Add("QA_INTL_INSP_ACCEPTED_REMARKS", typeof(string));
+            dtSubitems.Columns.Add("QA_INTL_INSP_NOT_ACCEPTED_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("QA_INTL_INSP_NOT_ACCEPTED_BY", typeof(string));
+            dtSubitems.Columns.Add("QA_INTL_INSP_NOT_ACCEPTED_ON", typeof(string));
+            dtSubitems.Columns.Add("QA_INTL_INSP_NOT_ACCEPTED_REMARKS", typeof(string));
+
+
+            dtSubitems.Columns.Add("SENT_TO_FINAL_INSP_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("SENT_TO_FINAL_INSP_BY", typeof(string));
+            dtSubitems.Columns.Add("SENT_TO_FINAL_INSP_ON", typeof(string));
+            dtSubitems.Columns.Add("SENT_TO_FINAL_INSP_REMARKS", typeof(string));
+
+            dtSubitems.Columns.Add("SENT_TO_REWORK_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("SENT_TO_REWORK_BY", typeof(string));
+            dtSubitems.Columns.Add("SENT_TO_REWORK_ON", typeof(string));
+            dtSubitems.Columns.Add("SENT_TO_REWORK_REMARKS", typeof(string));
+
+
+            dtSubitems.Columns.Add("AMENDMENT_COUNT", typeof(string));
+            dtSubitems.Columns.Add("AMENDMENT_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("AMENDMENT_BY", typeof(string));
+            dtSubitems.Columns.Add("AMENDMENT_ON", typeof(string));
+            dtSubitems.Columns.Add("AMENDMENT_REMARKS", typeof(string));
+            dtSubitems.Columns.Add("PROD_AMENDMENT_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("PROD_AMENDMENT_BY", typeof(string));
+            dtSubitems.Columns.Add("PROD_AMENDMENT_ON", typeof(string));
+            dtSubitems.Columns.Add("PROD_AMENDMENT_REMARKS", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("AMENDED_BY", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_ON", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_REMARKS", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_APPROVED_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("AMENDED_APPROVED_BY", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_APPROVED_ON", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_APPROVED_REMARKS", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_PLANNING_ACCEPTED_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("AMENDED_PLANNING_ACCEPTED_BY", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_PLANNING_ACCEPTED_ON", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_PLANNING_ACCEPTED_REMARKS", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_FORWARDED_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("AMENDED_FORWARDED_BY", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_FORWARDED_ON", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_FORWARDED_REMARKS", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_ACCEPTED_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("AMENDED_ACCEPTED_BY", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_ACCEPTED_ON", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_ACCEPTED_REMARKS", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_QUALITY_ACCEPTED_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("AMENDED_QUALITY_ACCEPTED_BY", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_QUALITY_ACCEPTED_ON", typeof(string));
+            dtSubitems.Columns.Add("AMENDED_QUALITY_ACCEPTED_REMARKS", typeof(string));
+            dtSubitems.Columns.Add("COMPLETED_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("COMPLETED_BY", typeof(string));
+            dtSubitems.Columns.Add("COMPLETED_ON", typeof(string));
+            dtSubitems.Columns.Add("COMPLETED_REMARKS", typeof(string));
+            dtSubitems.Columns.Add("REVISED_BY_ID", typeof(int));
+            dtSubitems.Columns.Add("REVISED_BY", typeof(string));
+            dtSubitems.Columns.Add("REVISED_ON", typeof(string));
+            dtSubitems.Columns.Add("REVISED_REMARKS", typeof(string));
+
+
+            if (gvSubItem.Rows.Count > 0)
+            {
+                foreach (GridViewRow gr in gvSubItem.Rows)
+                {
+                    Label lblProductionNumber = gr.FindControl("lblProductionNumber") as Label;
+                    Label lblProductionOrderDate = gr.FindControl("lblProductionOrderDate") as Label;
+                    Label lblExpectedCompletionDate = gr.FindControl("lblExpectedCompletionDate") as Label;
+                    Label lblProductCode = gr.FindControl("lblProductCode") as Label;
+                    Label lblProductDesc = gr.FindControl("lblProductDesc") as Label;
+                    Label lblUOM = gr.FindControl("lblUOM") as Label;
+                    Label lblLOTMainItemID = gr.FindControl("lblLOTMainItemID") as Label;
+                    Label lblLOTMainSubitemID = gr.FindControl("lblLOTMainSubitemID") as Label;
+                    Label lblLOTFor = gr.FindControl("lblLOTFor") as Label;
+                    TextBox txtTagNoInList = gr.FindControl("txtTagNoInList") as TextBox;
+                    Label lblDescription = gr.FindControl("lblDescription") as Label;
+                    Label lblDrgOrDOCNo = gr.FindControl("lblDrgOrDOCNo") as Label;
+                    Label lblRevNo = gr.FindControl("lblRevNo") as Label;
+                    Label lblCategoryID = gr.FindControl("lblCategoryID") as Label;
+                    Label lblCategory = gr.FindControl("lblCategory") as Label;
+                    Label lblQuantity = gr.FindControl("lblQuantity") as Label;
+                    TextBox txtSrNo = gr.FindControl("txtSrNo") as TextBox;
+                    TextBox txtRevNo = gr.FindControl("txtRevNo") as TextBox;
+                    TextBox txtQuantity = gr.FindControl("txtQuantity") as TextBox;
+                    CheckBox chkIsPartOfProductionStatusReport = gr.FindControl("chkIsPartOfProductionStatusReport") as CheckBox;
+
+                    DataRow drSI = dtSubitems.NewRow();
+                    drSI["RECORD_NO"] = 0;
+                    drSI["LOT_TF_SUBITEM_ID"] = 0;
+                    drSI["STATUS_ID"] = Convert.ToInt32(LOTAllStatusAndTypes.EnumStatus.New);
+                    drSI["LOT_TF_ID"] = 0;
+                    drSI["PRODUCTION_ORDER_NO"] = Convert.ToString(lblProductionNumber.Text);
+                    drSI["EXPECTED_COMPLETION_DATE"] = Convert.ToString(lblExpectedCompletionDate.Text);
+                    drSI["SUBITEM_DESC"] = Convert.ToString(lblDescription.Text).Replace(Environment.NewLine, " ");
+                    drSI["TAG_NO"] = Convert.ToString(txtTagNoInList.Text);
+                    drSI["LOT_MAIN_SUBITEM_ID"] = 0;
+                    drSI["LOT_MAIN_SUBITEM"] = "";
+                    drSI["LOT_MAIN_ITEM"] = Convert.ToString(lblLOTFor.Text);
+
+                    drSI["DRAWING_NO"] = Convert.ToString(lblDrgOrDOCNo.Text);
+
+                    drSI["REVISION_NO"] = Convert.ToString(txtRevNo.Text);
+                    drSI["REVISION_NO_TEXT"] = Convert.ToString(txtRevNo.Text);
+
+                    drSI["CATEGORY"] = Convert.ToString(lblCategory.Text);
+                    drSI["QUANTITY"] = Convert.ToString(txtQuantity.Text);
+                    drSI["PRODUCTION_MNGR_ID"] = 0;
+                    drSI["PRODUCTION_MNGR_NAME"] = "";
+                    drSI["CREATED_BY_ID"] = Convert.ToInt32(Session["EMP_RECORD_ID"]);
+                    drSI["CREATED_BY"] = Convert.ToString(Session["EMPLOYEE_NAME"]);
+                    drSI["CREATED_ON"] = DateTime.Now.ToString("dd-MMM-yyyy HH:mm tt");
+                    drSI["APPROVED_BY_ID"] = 0;
+                    drSI["APPROVED_BY"] = "";
+                    drSI["APPROVED_ON"] = "";
+                    drSI["APPROVED_REMARKS"] = "";
+                    drSI["PLANNING_ACCEPTED_BY_ID"] = 0;
+                    drSI["PLANNING_ACCEPTED_BY"] = "";
+                    drSI["PLANNING_ACCEPTED_ON"] = "";
+                    drSI["PLANNING_ACCEPTED_REMARKS"] = "";
+                    drSI["FORWARDED_BY_ID"] = 0;
+                    drSI["FORWARDED_BY"] = "";
+                    drSI["FORWARDED_ON"] = "";
+                    drSI["FORWARDED_REMARKS"] = "";
+                    drSI["ACCEPTED_BY_ID"] = 0;
+                    drSI["ACCEPTED_BY"] = "";
+                    drSI["ACCEPTED_ON"] = "";
+                    drSI["ACCEPTED_REMARKS"] = "";
+                    drSI["QUALITY_ACCEPTED_BY_ID"] = 0;
+                    drSI["QUALITY_ACCEPTED_BY"] = "";
+                    drSI["QUALITY_ACCEPTED_ON"] = "";
+                    drSI["QUALITY_ACCEPTED_REMARKS"] = "";
+                    drSI["SENT_TO_INTL_INSP_BY_ID"] = 0;
+                    drSI["SENT_TO_INTL_INSP_BY"] = "";
+                    drSI["SENT_TO_INTL_INSP_ON"] = "";
+                    drSI["SENT_TO_INTL_INSP_REMARKS"] = "";
+                    drSI["QA_INTL_INSP_ACCEPTED_BY_ID"] = 0;
+                    drSI["QA_INTL_INSP_ACCEPTED_BY"] = "";
+                    drSI["QA_INTL_INSP_ACCEPTED_ON"] = "";
+                    drSI["QA_INTL_INSP_ACCEPTED_REMARKS"] = "";
+
+                    drSI["QA_INTL_INSP_NOT_ACCEPTED_BY_ID"] = 0;
+                    drSI["QA_INTL_INSP_NOT_ACCEPTED_BY"] = "";
+                    drSI["QA_INTL_INSP_NOT_ACCEPTED_ON"] = "";
+                    drSI["QA_INTL_INSP_NOT_ACCEPTED_REMARKS"] = "";
+
+
+                    drSI["SENT_TO_FINAL_INSP_BY_ID"] = 0;
+                    drSI["SENT_TO_FINAL_INSP_BY"] = "";
+                    drSI["SENT_TO_FINAL_INSP_ON"] = "";
+                    drSI["SENT_TO_FINAL_INSP_REMARKS"] = "";
+
+                    drSI["SENT_TO_REWORK_BY_ID"] = 0;
+                    drSI["SENT_TO_REWORK_BY"] = "";
+                    drSI["SENT_TO_REWORK_ON"] = "";
+                    drSI["SENT_TO_REWORK_REMARKS"] = "";
+
+
+                    drSI["AMENDMENT_COUNT"] = 0;
+                    drSI["AMENDMENT_BY_ID"] = 0;
+                    drSI["AMENDMENT_BY"] = "";
+                    drSI["AMENDMENT_ON"] = "";
+                    drSI["AMENDMENT_REMARKS"] = "";
+                    drSI["PROD_AMENDMENT_BY_ID"] = 0;
+                    drSI["PROD_AMENDMENT_BY"] = "";
+                    drSI["PROD_AMENDMENT_ON"] = "";
+                    drSI["PROD_AMENDMENT_REMARKS"] = "";
+                    drSI["AMENDED_BY_ID"] = 0;
+                    drSI["AMENDED_BY"] = "";
+                    drSI["AMENDED_ON"] = "";
+                    drSI["AMENDED_REMARKS"] = "";
+                    drSI["AMENDED_APPROVED_BY_ID"] = 0;
+                    drSI["AMENDED_APPROVED_BY"] = "";
+                    drSI["AMENDED_APPROVED_ON"] = "";
+                    drSI["AMENDED_APPROVED_REMARKS"] = "";
+                    drSI["AMENDED_PLANNING_ACCEPTED_BY_ID"] = 0;
+                    drSI["AMENDED_PLANNING_ACCEPTED_BY"] = "";
+                    drSI["AMENDED_PLANNING_ACCEPTED_ON"] = "";
+                    drSI["AMENDED_PLANNING_ACCEPTED_REMARKS"] = "";
+                    drSI["AMENDED_FORWARDED_BY_ID"] = 0;
+                    drSI["AMENDED_FORWARDED_BY"] = "";
+                    drSI["AMENDED_FORWARDED_ON"] = "";
+                    drSI["AMENDED_FORWARDED_REMARKS"] = "";
+                    drSI["AMENDED_ACCEPTED_BY_ID"] = 0;
+                    drSI["AMENDED_ACCEPTED_BY"] = "";
+                    drSI["AMENDED_ACCEPTED_ON"] = "";
+                    drSI["AMENDED_ACCEPTED_REMARKS"] = "";
+                    drSI["AMENDED_QUALITY_ACCEPTED_BY_ID"] = 0;
+                    drSI["AMENDED_QUALITY_ACCEPTED_BY"] = "";
+                    drSI["AMENDED_QUALITY_ACCEPTED_ON"] = "";
+                    drSI["AMENDED_QUALITY_ACCEPTED_REMARKS"] = "";
+                    drSI["COMPLETED_BY_ID"] = 0;
+                    drSI["COMPLETED_BY"] = "";
+                    drSI["COMPLETED_ON"] = "";
+                    drSI["COMPLETED_REMARKS"] = "";
+                    drSI["REVISED_BY_ID"] = 0;
+                    drSI["REVISED_BY"] = "";
+                    drSI["REVISED_ON"] = "";
+                    drSI["REVISED_REMARKS"] = "";
+
+                    dtSubitems.Rows.Add(drSI);
+                }
+            }
+
+
+            #endregion
+
+
+            #region dtQuantityDetails
+
+            DataTable dtQuantityDetails = new DataTable();
+            dtQuantityDetails.Columns.Add("LOT_TF_SUBITEM_ID", typeof(int));
+            dtQuantityDetails.Columns.Add("INTERNAL_INSPECTION", typeof(int));
+            dtQuantityDetails.Columns.Add("INTERNAL_INSPECTION_REMARKS", typeof(string));
+            dtQuantityDetails.Columns.Add("INTERNAL_INSPECTION_BY", typeof(string));
+            dtQuantityDetails.Columns.Add("INTERNAL_INSPECTION_ON", typeof(string));
+            dtQuantityDetails.Columns.Add("QA_ITEM_ACCEPTED", typeof(int));
+            dtQuantityDetails.Columns.Add("QA_ITEM_ACCEPTED_REMARKS", typeof(string));
+            dtQuantityDetails.Columns.Add("QA_ITEM_ACCEPTED_BY", typeof(string));
+            dtQuantityDetails.Columns.Add("QA_ITEM_ACCEPTED_ON", typeof(string));
+
+            dtQuantityDetails.Columns.Add("QA_ITEM_NOT_ACCEPTED", typeof(int));
+            dtQuantityDetails.Columns.Add("QA_ITEM_NOT_ACCEPTED_REMARKS", typeof(string));
+            dtQuantityDetails.Columns.Add("QA_ITEM_NOT_ACCEPTED_BY", typeof(string));
+            dtQuantityDetails.Columns.Add("QA_ITEM_NOT_ACCEPTED_ON", typeof(string));
+
+            dtQuantityDetails.Columns.Add("IN_FINAL_INSPECTION", typeof(int));
+            dtQuantityDetails.Columns.Add("SENT_TO_FINAL_INSPECTION_BY", typeof(string));
+            dtQuantityDetails.Columns.Add("SENT_TO_FINAL_INSPECTION_ON", typeof(string));
+            dtQuantityDetails.Columns.Add("SENT_TO_FINAL_INSPECTION_REMARKS", typeof(string));
+
+            dtQuantityDetails.Columns.Add("IN_REWORK", typeof(int));
+            dtQuantityDetails.Columns.Add("SENT_TO_REWORK_BY", typeof(string));
+            dtQuantityDetails.Columns.Add("SENT_TO_REWORK_ON", typeof(string));
+            dtQuantityDetails.Columns.Add("SENT_TO_REWORK_REMARKS", typeof(string));
+
+
+            dtQuantityDetails.Columns.Add("COMPLETE", typeof(int));
+            dtQuantityDetails.Columns.Add("COMPLETE_REMARKS", typeof(string));
+            dtQuantityDetails.Columns.Add("COMPLETE_BY", typeof(string));
+            dtQuantityDetails.Columns.Add("COMPLETE_ON", typeof(string));
+
+            DataRow dr = dtQuantityDetails.NewRow();
+            dr["LOT_TF_SUBITEM_ID"] = 0;
+
+            dr["INTERNAL_INSPECTION"] = 0;
+            dr["INTERNAL_INSPECTION_REMARKS"] = "";
+            dr["INTERNAL_INSPECTION_BY"] = "";
+            dr["INTERNAL_INSPECTION_ON"] = "";
+
+            dr["QA_ITEM_ACCEPTED"] = 0;
+            dr["QA_ITEM_ACCEPTED_REMARKS"] = "";
+            dr["QA_ITEM_ACCEPTED_BY"] = "";
+            dr["QA_ITEM_ACCEPTED_ON"] = "";
+
+            dr["QA_ITEM_NOT_ACCEPTED"] = 0;
+            dr["QA_ITEM_NOT_ACCEPTED_REMARKS"] = "";
+            dr["QA_ITEM_NOT_ACCEPTED_BY"] = "";
+            dr["QA_ITEM_NOT_ACCEPTED_ON"] = "";
+
+            dr["IN_FINAL_INSPECTION"] = 0;
+            dr["SENT_TO_FINAL_INSPECTION_BY"] = "";
+            dr["SENT_TO_FINAL_INSPECTION_ON"] = "";
+            dr["SENT_TO_FINAL_INSPECTION_REMARKS"] = "";
+
+            dr["IN_REWORK"] = 0;
+            dr["SENT_TO_REWORK_BY"] = "";
+            dr["SENT_TO_REWORK_ON"] = "";
+            dr["SENT_TO_REWORK_REMARKS"] = "";
+
+            dr["COMPLETE"] = 0;
+            dr["COMPLETE_REMARKS"] = "";
+            dr["COMPLETE_BY"] = "";
+            dr["COMPLETE_ON"] = "";
+
+            dtQuantityDetails.Rows.Add(dr);
+
+            #endregion
+
+            #endregion
+
+
+
+            Session["dtLOT"] = null;
+            Session["dtSubitems"] = null;
+            Session["dtQuantityDetails"] = null;
+
+
+
+            Session["dtLOT"] = (DataTable)dtLOT;
+            Session["dtSubitems"] = (DataTable)dtSubitems;
+            Session["dtQuantityDetails"] = (DataTable)dtQuantityDetails;
+
+
+            if (dtSubitems.Rows.Count > 0)
+            {
+                ModalPopupExtender4.Show();
+                iframeViewTravelStatementInPDF.Attributes.Add("src", "LOTTransmittalFactoryInPDF.aspx?LOTTFID=" + LOTTFID + "&LOTTFSubitemIDs=" + LOTTFSubitemIDs + "&pdfType=" + (int)LOTAllStatusAndTypes.EnumPDFType.Create_Preview);
+            }
+            else
+            {
+                ExceptionMessageRevision("Please add subitems...!!!");
+                return;
+            }
+        }
+        catch (Exception ex)
+        {
+            //
+        }
+    }
 
     private void SaveLOTLOTTransmittalToFactory()
     {

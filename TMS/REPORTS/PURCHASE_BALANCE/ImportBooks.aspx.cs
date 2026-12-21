@@ -273,9 +273,15 @@ public partial class REPORTS_PURCHASE_BALANCE_ImportBooks : System.Web.UI.Page
                         string formattedDate = "";
                         if (!string.IsNullOrEmpty(rawDate))
                         {
-                            string[] parts = rawDate.Contains("/") ? rawDate.Split('/') : rawDate.Split('-');
-                            if (parts.Length == 3)
-                                formattedDate = parts[0] + "-" + parts[1] + "-" + parts[2];
+                            //string[] parts = rawDate.Contains("/") ? rawDate.Split('/') : rawDate.Split('-');
+                            //string formattedDay = GetDay(Convert.ToString(parts[0]));
+                            //string formattedMonth = GetMonth(Convert.ToString(parts[1]));
+                            //string formattedYear = GetYear(Convert.ToString(parts[2]));
+
+                            formattedDate = Utilities.GetFormattedDateGSTR(rawDate);
+
+                            //if (parts.Length == 3)
+                            //    formattedDate = formattedDay + "-" + formattedMonth + "-" + formattedYear;
                         }
 
                         dr["SR_NO"] = count;
