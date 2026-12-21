@@ -1493,7 +1493,7 @@
                             <tr>
                                 <td>
                                     <asp:FileUpload ID="fileUploadVisitSummary1" runat="server"
-                                        Enabled="false"
+                                        Enabled="true"
                                         BorderStyle="Groove"
                                         CssClass="form-control" />
                                 </td>
@@ -1512,7 +1512,7 @@
                             <tr>
                                 <td>
                                     <asp:FileUpload ID="fileUploadVisitSummary2" runat="server"
-                                        Enabled="false"
+                                        Enabled="true"
                                         BorderStyle="Groove"
                                         CssClass="form-control" />
                                 </td>
@@ -1531,7 +1531,7 @@
                             <tr>
                                 <td>
                                     <asp:FileUpload ID="fileUploadVisitSummary3" runat="server"
-                                        Enabled="false"
+                                        Enabled="true"
                                         BorderStyle="Groove"
                                         CssClass="form-control" />
                                 </td>
@@ -2205,7 +2205,7 @@
                         <tr>
                             <td>
                                 <asp:FileUpload ID="uploadFileAdditionalAttachment" runat="server"
-                                    Enabled="false"
+                                    Enabled="true"
                                     BorderStyle="Groove"
                                     CssClass="form-control" />
                             </td>
