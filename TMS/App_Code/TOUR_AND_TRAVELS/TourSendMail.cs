@@ -133,6 +133,7 @@ public class TourSendMail
 
     string countryOfVisit = string.Empty;
     string tourBasedOn = string.Empty;
+    string specialAdmin = string.Empty;
 
     #endregion
 
@@ -328,7 +329,14 @@ public class TourSendMail
                 chkFinalApproval = true;
             }
 
-
+            if (dsUserInfo.Tables[7].Rows.Count > 0)
+            {
+                foreach (DataRow dr in dsUserInfo.Tables[7].Rows)
+                {
+                    specialAdmin =  Convert.ToString(dr["SUA_EMAIL"]);
+                }
+                
+            }
 
             //New
             if (tourStatusID == (int)TandTAllStatus.EnumTourStatus.New)
@@ -338,6 +346,11 @@ public class TourSendMail
                 bcc = createdByEmail;
                 fileName = "~/TOUR_AND_TRAVELS/TOUR/EMAIL_FORMATS/01ReqToHodTourMail.htm";
                 subject = "Tour No.: '" + tourNo + "' Created On: " + createdOn;
+
+                if (to == "shamsher.singh@coperion.com")
+                {
+                    cc = specialAdmin;
+                }
 
 
                 int actId = 2;
