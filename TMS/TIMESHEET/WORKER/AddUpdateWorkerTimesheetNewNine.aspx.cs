@@ -42,8 +42,13 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
             {
                 HideMessagePanel();
                 hdIsNewRecord.Value = "0";
+
                 Session["dtJOBNo"] = null;
-                Session["dtSubitems"] = null;
+                Session["dtPONo"] = null;
+                Session["dtProdducts"] = null;
+                Session["dtEquipment"] = null;
+                Session["dtActivity"] = null;
+
                 Session["dsEmployeeList"] = null;
                 Session["dtChanged"] = null;
                 Session["dtTemp"] = null;
@@ -89,7 +94,7 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
 
         if (ddlUnit.SelectedIndex > 0)
         {
-            BindJOBNo(Convert.ToInt32(ddlUnit.SelectedValue));
+            BindJobNoWithPrimaryData(Convert.ToInt32(ddlUnit.SelectedValue));
             GetProjectSupervisorList();
             GetProjectWorkerList();
         }
@@ -109,9 +114,6 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
         }
     }
 
-
-
-
     protected void ddlCompany_SelectedIndexChanged(object sender, EventArgs e)
     {
         gvWorkerTimesheetList.DataSource = null;
@@ -121,84 +123,6 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
         GetProjectWorkerList();
     }
 
-
-
-    //protected void ddlOrderType_SelectedIndexChanged(object sender, EventArgs e)
-    //{
-    //    try
-    //    {
-    //        GridViewRow gvr = (GridViewRow)(((Control)sender).NamingContainer);
-
-    //        DropDownList ddlOrderType = (DropDownList)gvr.FindControl("ddlOrderType");
-    //        DropDownList ddlJOBNos = (DropDownList)gvr.FindControl("ddlJOBNo");
-    //        DropDownList ddlSubitems = (DropDownList)gvr.FindControl("ddlSubitems");
-    //        TextBox txtJOBNo = (TextBox)gvr.FindControl("txtJOBNo");
-
-    //        DataTable dtSubitems = (DataTable)Session["dtSubitems"];
-
-    //        ddlSubitems.Items.Clear();
-    //        ddlSubitems.Items.Insert(0, "SELECT");
-    //        ddlSubitems.SelectedIndex = 0;
-
-    //        if (dtSubitems.Rows.Count > 0)
-    //        {
-    //            if (ddlJOBNos.SelectedIndex > 0)
-    //            {
-    //                DataTable dtNew = new DataTable();
-    //                dtNew.Columns.Add("LOT_TF_SUBITEM_ID", typeof(int));
-    //                dtNew.Columns.Add("SUBITEM_DESC", typeof(string));
-
-    //                foreach (DataRow dr in dtSubitems.Select("JOB_NO='" + Convert.ToString(ddlJOBNos.SelectedValue) + "'"))
-    //                {
-    //                    DataRow drn = dtNew.NewRow();
-    //                    drn["LOT_TF_SUBITEM_ID"] = dr["LOT_TF_SUBITEM_ID"];
-    //                    drn["SUBITEM_DESC"] = dr["SUBITEM_DESC"];
-    //                    dtNew.Rows.Add(drn);
-    //                }
-
-    //                if (dtNew.Rows.Count > 0)
-    //                {
-    //                    ddlSubitems.DataSource = dtNew;
-    //                    ddlSubitems.DataTextField = "SUBITEM_DESC";
-    //                    ddlSubitems.DataValueField = "LOT_TF_SUBITEM_ID";
-    //                    ddlSubitems.DataBind();
-    //                    ddlSubitems.Items.Insert(0, "SELECT");
-    //                    ddlSubitems.SelectedIndex = 0;
-    //                }
-    //            }
-    //        }
-
-    //        txtJOBNo.Enabled = false;
-    //        ddlJOBNos.SelectedIndex = 0;
-    //        ddlSubitems.SelectedIndex = 0;
-    //        txtJOBNo.Text = string.Empty;
-
-    //        if (ddlOrderType.SelectedIndex > 0)
-    //        {
-    //            if (Convert.ToInt32(ddlOrderType.SelectedValue) == 1)
-    //            {
-    //                ddlJOBNos.SelectedIndex = 0;
-    //                ddlSubitems.SelectedIndex = 0;
-    //                txtJOBNo.Text = string.Empty;
-    //            }
-    //            else if (Convert.ToInt32(ddlOrderType.SelectedValue) == 1)
-    //            {
-    //                txtJOBNo.Enabled = true;
-    //            }
-    //            else if (Convert.ToInt32(ddlOrderType.SelectedValue) == 2)
-    //            {
-    //                txtJOBNo.Enabled = true;
-    //            }
-    //        }
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        ExceptionMessage(ex.ToString());
-    //        return;
-    //    }
-    //}
-
-
     protected void ddlJOBNo_SelectedIndexChanged(object sender, EventArgs e)
     {
         try
@@ -206,44 +130,41 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
             GridViewRow gvr = (GridViewRow)(((Control)sender).NamingContainer);
 
             DropDownList ddlJOBNos = (DropDownList)gvr.FindControl("ddlJOBNo");
-            DropDownList ddlSubitems = (DropDownList)gvr.FindControl("ddlSubitems");
+            DropDownList ddlPONo = (DropDownList)gvr.FindControl("ddlPONo");
 
             TextBox txtJOBNo = (TextBox)gvr.FindControl("txtJOBNo");
             TextBox txtItemName = (TextBox)gvr.FindControl("txtItemName");
+            DataTable dtPONo = (DataTable)Session["dtPONo"];
 
-            DataTable dtSubitems = (DataTable)Session["dtSubitems"];
+            ddlPONo.Items.Clear();
+            ddlPONo.Items.Insert(0, "SELECT");
+            ddlPONo.SelectedIndex = 0;
 
-
-
-            ddlSubitems.Items.Clear();
-            ddlSubitems.Items.Insert(0, "SELECT");
-            ddlSubitems.SelectedIndex = 0;
-
-            if (dtSubitems.Rows.Count > 0)
+            if (dtPONo.Rows.Count > 0)
             {
                 if (ddlJOBNos.SelectedIndex > 0)
                 {
                     DataTable dtNew = new DataTable();
-                    dtNew.Columns.Add("SUBITEM_DESC", typeof(string));
+                    dtNew.Columns.Add("PO_NO", typeof(string));
 
-                    foreach (DataRow dr in dtSubitems.Select("JOB_NO='" + Convert.ToString(ddlJOBNos.SelectedValue) + "'"))
+                    foreach (DataRow dr in dtPONo.Select("JOB_NO='" + Convert.ToString(ddlJOBNos.SelectedValue) + "'"))
                     {
                         DataRow drn = dtNew.NewRow();
-                        if (!string.IsNullOrEmpty(Convert.ToString(dr["SUBITEM_DESC"])))
+                        if (!string.IsNullOrEmpty(Convert.ToString(dr["PO_NO"])))
                         {
-                            drn["SUBITEM_DESC"] = dr["SUBITEM_DESC"];
+                            drn["PO_NO"] = dr["PO_NO"];
                             dtNew.Rows.Add(drn);
                         }
                     }
 
                     if (dtNew.Rows.Count > 0)
                     {
-                        ddlSubitems.DataSource = dtNew;
-                        ddlSubitems.DataTextField = "SUBITEM_DESC";
-                        ddlSubitems.DataValueField = "SUBITEM_DESC";
-                        ddlSubitems.DataBind();
-                        ddlSubitems.Items.Insert(0, "SELECT");
-                        ddlSubitems.SelectedIndex = 0;
+                        ddlPONo.DataSource = dtNew;
+                        ddlPONo.DataTextField = "PO_NO";
+                        ddlPONo.DataValueField = "PO_NO";
+                        ddlPONo.DataBind();
+                        ddlPONo.Items.Insert(0, "SELECT");
+                        ddlPONo.SelectedIndex = 0;
                     }
                 }
             }
@@ -266,7 +187,58 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
         }
     }
 
+    protected void ddlPONo_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        try
+        {
+            GridViewRow gvr = (GridViewRow)(((Control)sender).NamingContainer);
 
+            DropDownList ddlPONo = (DropDownList)gvr.FindControl("ddlPONo");
+            DropDownList ddlProductCodeWithDescription = (DropDownList)gvr.FindControl("ddlProductCodeWithDescription");
+
+            DataTable dtProdducts = (DataTable)Session["dtProdducts"];
+
+            ddlProductCodeWithDescription.Items.Clear();
+            ddlProductCodeWithDescription.Items.Insert(0, "SELECT");
+            ddlProductCodeWithDescription.SelectedIndex = 0;
+
+            if (dtProdducts.Rows.Count > 0)
+            {
+                if (ddlPONo.SelectedIndex > 0)
+                {
+                    DataTable dtNew = new DataTable();
+                    dtNew.Columns.Add("PRODCODE", typeof(string));
+                    dtNew.Columns.Add("PRODCODE_WITH_DESCIRPT", typeof(string));
+
+                    foreach (DataRow dr in dtProdducts.Select("PO_NO='" + Convert.ToString(ddlPONo.SelectedValue) + "'"))
+                    {
+                        DataRow drn = dtNew.NewRow();
+                        if (!string.IsNullOrEmpty(Convert.ToString(dr["PO_NO"])))
+                        {
+                            drn["PRODCODE"] = dr["PRODCODE"];
+                            drn["PRODCODE_WITH_DESCIRPT"] = dr["PRODCODE_WITH_DESCIRPT"];
+                            dtNew.Rows.Add(drn);
+                        }
+                    }
+
+                    if (dtNew.Rows.Count > 0)
+                    {
+                        ddlProductCodeWithDescription.DataSource = dtNew;
+                        ddlProductCodeWithDescription.DataTextField = "PRODCODE_WITH_DESCIRPT";
+                        ddlProductCodeWithDescription.DataValueField = "PRODCODE";
+                        ddlProductCodeWithDescription.DataBind();
+                        ddlProductCodeWithDescription.Items.Insert(0, "SELECT");
+                        ddlProductCodeWithDescription.SelectedIndex = 0;
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            ExceptionMessage(ex.ToString());
+            return;
+        }
+    }
 
     protected void ddlProjectSupervisor_SelectedIndexChanged(object sender, EventArgs e)
     {
@@ -323,7 +295,10 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                 Label lblPrevExisted = (Label)e.Row.FindControl("lblPrevExisted");
                 TextBox txtItemName = (TextBox)e.Row.FindControl("txtItemName");
 
-                DropDownList ddlSubitems = (DropDownList)e.Row.FindControl("ddlSubitems");
+                DropDownList ddlPONo = (DropDownList)e.Row.FindControl("ddlPONo");
+                DropDownList ddlProductCodeWithDescription = (DropDownList)e.Row.FindControl("ddlProductCodeWithDescription");
+                DropDownList ddlEquipment = (DropDownList)e.Row.FindControl("ddlEquipment");
+                DropDownList ddlActivity = (DropDownList)e.Row.FindControl("ddlActivity");
 
                 //TextBox txtActivityMatrix = (TextBox)e.Row.FindControl("txtActivityMatrix");
 
@@ -342,7 +317,11 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                 imgBtnRemoveRecord.Visible = false;
 
                 DataTable dtJOBNo = (DataTable)Session["dtJOBNo"];
-                DataTable dtSubitems = (DataTable)Session["dtSubitems"];
+                DataTable dtPONo = (DataTable)Session["dtPONo"];
+                DataTable dtProdducts = (DataTable)Session["dtProdducts"];
+                DataTable dtEquipment = (DataTable)Session["dtEquipment"];
+                DataTable dtActivity = (DataTable)Session["dtActivity"];
+
                 DataTable dtChanged = (DataTable)Session["dtChanged"];
 
                 if (dtJOBNo.Rows.Count > 0)
@@ -366,92 +345,136 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                     }
                 }
 
-                ddlSubitems.Items.Clear();
-                ddlSubitems.Items.Insert(0, "SELECT");
-                ddlSubitems.SelectedIndex = 0;
+                ddlPONo.Items.Clear();
+                ddlPONo.Items.Insert(0, "SELECT");
+                ddlPONo.SelectedIndex = 0;
 
-                if (dtSubitems.Rows.Count > 0)
+                if (dtPONo.Rows.Count > 0)
                 {
                     if (ddlJOBNos.SelectedIndex > 0)
                     {
                         DataTable dtNew = new DataTable();
-                        dtNew.Columns.Add("SUBITEM_DESC", typeof(string));
+                        dtNew.Columns.Add("PO_NO", typeof(string));
 
-                        foreach (DataRow drs in dtSubitems.Select("JOB_NO='" + Convert.ToString(ddlJOBNos.SelectedValue) + "'"))
+                        foreach (DataRow drs in dtPONo.Select("JOB_NO='" + Convert.ToString(ddlJOBNos.SelectedValue) + "'"))
                         {
-                            if (!string.IsNullOrEmpty(Convert.ToString(drs["SUBITEM_DESC"])))
+                            if (!string.IsNullOrEmpty(Convert.ToString(drs["PO_NO"])))
                             {
                                 DataRow drn = dtNew.NewRow();
-                                drn["SUBITEM_DESC"] = drs["SUBITEM_DESC"];
+                                drn["PO_NO"] = drs["PO_NO"];
                                 dtNew.Rows.Add(drn);
                             }
                         }
 
                         if (dtNew.Rows.Count > 0)
                         {
-                            ddlSubitems.DataSource = dtNew;
-                            ddlSubitems.DataTextField = "SUBITEM_DESC";
-                            ddlSubitems.DataValueField = "SUBITEM_DESC";
-                            ddlSubitems.DataBind();
-                            ddlSubitems.Items.Insert(0, "SELECT");
-                            ddlSubitems.SelectedIndex = 0;
+                            ddlPONo.DataSource = dtNew;
+                            ddlPONo.DataTextField = "PO_NO";
+                            ddlPONo.DataValueField = "PO_NO";
+                            ddlPONo.DataBind();
+                            ddlPONo.Items.Insert(0, "SELECT");
+                            ddlPONo.SelectedIndex = 0;
                         }
                     }
 
-
-
-
                     foreach (DataRow dr in dtChanged.Select("SERIAL_NO='" + Convert.ToString(lblSerialNo.Text) + "' AND EMPLOYEE_CODE='" + Convert.ToString(lblEmpCode.Text) + "'"))
                     {
-                        ddlSubitems.SelectedValue = Convert.ToString(dr["SUBITEM_DESC"]);
+                        ddlPONo.SelectedValue = Convert.ToString(dr["PO_NO"]);
                         //txtActivityMatrix.Text = Convert.ToString(dr["ACTIVITY_MATRIX"]);
                         txtJOBNo.Text = Convert.ToString(dr["JOB_NO1"]);
                         txtItemName.Text = Convert.ToString(dr["ITEM_NAME"]);
                     }
                 }
 
+                ddlProductCodeWithDescription.Items.Clear();
+                ddlProductCodeWithDescription.Items.Insert(0, "SELECT");
+                ddlProductCodeWithDescription.SelectedIndex = 0;
 
-                //txtJOBNo.Text = string.Empty;
+                if (dtProdducts.Rows.Count > 0)
+                {
+                    if (ddlJOBNos.SelectedIndex > 0)
+                    {
+                        DataTable dtNew = new DataTable();
+                        dtNew.Columns.Add("PRODCODE", typeof(string));
+                        dtNew.Columns.Add("PRODCODE_WITH_DESCIRPT", typeof(string));
 
-                //if (ddlOrderType.SelectedIndex > 0)
-                //{
-                //    if (Convert.ToInt32(ddlOrderType.SelectedValue) == 1)
-                //    {
-                //        ddlJOBNos.SelectedIndex = 0;
-                //        ddlSubitems.SelectedIndex = 0;
-                //        txtJOBNo.Text = string.Empty;
-                //    }
-                //    else if (Convert.ToInt32(ddlOrderType.SelectedValue) == 1)
-                //    {
-                //        txtJOBNo.Enabled = true;
-                //    }
-                //    else if (Convert.ToInt32(ddlOrderType.SelectedValue) == 2)
-                //    {
-                //        txtJOBNo.Enabled = true;
-                //    }
-                //}
+                        foreach (DataRow drs in dtProdducts.Select("PO_NO='" + Convert.ToString(ddlJOBNos.SelectedValue) + "'"))
+                        {
+                            if (!string.IsNullOrEmpty(Convert.ToString(drs["PRODCODE"])))
+                            {
+                                DataRow drn = dtNew.NewRow();
+                                drn["PRODCODE"] = drs["PRODCODE"];
+                                drn["PRODCODE_WITH_DESCIRPT"] = drs["PRODCODE_WITH_DESCIRPT"];
+                                dtNew.Rows.Add(drn);
+                            }
+                        }
 
-                if (!string.IsNullOrEmpty(lblAdjustedWorkingHours.Text) && Convert.ToString(lblAdjustedWorkingHours.Text) != "00:00" && Convert.ToString(lblAdjustedWorkingHours.Text) != "0:0")
+                        if (dtNew.Rows.Count > 0)
+                        {
+                            ddlProductCodeWithDescription.DataSource = dtNew;
+                            ddlProductCodeWithDescription.DataTextField = "PRODCODE_WITH_DESCIRPT";
+                            ddlProductCodeWithDescription.DataValueField = "PRODCODE";
+                            ddlProductCodeWithDescription.DataBind();
+                            ddlProductCodeWithDescription.Items.Insert(0, "SELECT");
+                            ddlProductCodeWithDescription.SelectedIndex = 0;
+                        }
+                    }
+
+                    foreach (DataRow dr in dtChanged.Select("SERIAL_NO='" + Convert.ToString(lblSerialNo.Text) + "' AND EMPLOYEE_CODE='" + Convert.ToString(lblEmpCode.Text) + "'"))
+                    {
+                        ddlProductCodeWithDescription.SelectedValue = Convert.ToString(dr["PRODCODE"]);
+                    }
+                }
+
+                ddlEquipment.Items.Clear();
+                ddlEquipment.Items.Insert(0, "SELECT");
+                ddlEquipment.SelectedIndex = 0;
+
+                if (dtEquipment.Rows.Count > 0)
+                {
+                    if (dtEquipment.Rows.Count > 0)
+                    {
+                        ddlEquipment.DataSource = dtEquipment;
+                        ddlEquipment.DataTextField = "EQUIPMENT_NAME";
+                        ddlEquipment.DataValueField = "EQUIPMENT_ID";
+                        ddlEquipment.DataBind();
+                        ddlEquipment.Items.Insert(0, "SELECT");
+                        ddlEquipment.SelectedIndex = 0;
+                    }
+
+                    foreach (DataRow dr in dtChanged.Select("SERIAL_NO='" + Convert.ToString(lblSerialNo.Text) + "' AND EMPLOYEE_CODE='" + Convert.ToString(lblEmpCode.Text) + "'"))
+                    {
+                        ddlEquipment.SelectedValue = Convert.ToString(dr["EQUIPMENT_ID"]);
+                    }
+                }
+
+                ddlActivity.Items.Clear();
+                ddlActivity.Items.Insert(0, "SELECT");
+                ddlActivity.SelectedIndex = 0;
+
+                if (dtActivity.Rows.Count > 0)
+                {
+                    if (dtActivity.Rows.Count > 0)
+                    {
+                        ddlActivity.DataSource = dtActivity;
+                        ddlActivity.DataTextField = "ACTIVITY_NAME";
+                        ddlActivity.DataValueField = "ACTIVITY_ID";
+                        ddlActivity.DataBind();
+                        ddlActivity.Items.Insert(0, "SELECT");
+                        ddlActivity.SelectedIndex = 0;
+                    }
+
+                    foreach (DataRow dr in dtChanged.Select("SERIAL_NO='" + Convert.ToString(lblSerialNo.Text) + "' AND EMPLOYEE_CODE='" + Convert.ToString(lblEmpCode.Text) + "'"))
+                    {
+                        ddlActivity.SelectedValue = Convert.ToString(dr["ACTIVITY_ID"]);
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(lblAdjustedWorkingHours.Text) && Convert.ToString(lblAdjustedWorkingHours.Text) != "00:00"
+                    && Convert.ToString(lblAdjustedWorkingHours.Text) != "0:0")
                 {
 
                     string[] srtWorkingHours = null;
-
-                    //if (!string.IsNullOrEmpty(txtBalTimesheetHours.Text))
-                    //{
-                    //    srtWorkingHours = Convert.ToString(txtBalTimesheetHours.Text).Split(':');
-                    //    txtAdjustedWorkingHours.Text = txtBalTimesheetHours.Text;
-
-                    //    if (Convert.ToInt32(lblMainRecordFlag.Text) == 1 && Convert.ToInt32(hdIsNewRecord.Value) > 0)
-                    //    {
-                    //        srtWorkingHours = Convert.ToString(lblAdjustedWorkingHours.Text).Split(':');
-                    //    }
-                    //}
-                    //else
-                    //{
-                    //    srtWorkingHours = Convert.ToString(lblAdjustedWorkingHours.Text).Split(':');
-                    //}
-
-
                     srtWorkingHours = Convert.ToString(lblAdjustedWorkingHours.Text).Split(':');
                     if (Convert.ToInt32(srtWorkingHours[0]) > 0 && !string.IsNullOrEmpty(Convert.ToString(srtWorkingHours[0])))
                         hrs = Convert.ToInt32(srtWorkingHours[0]);
@@ -498,7 +521,11 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                 }
 
                 ddlJOBNos.BackColor = System.Drawing.Color.Transparent;
-                ddlSubitems.BackColor = System.Drawing.Color.Transparent;
+                //ddlSubitems.BackColor = System.Drawing.Color.Transparent;
+                ddlPONo.BackColor = System.Drawing.Color.Transparent;
+                ddlProductCodeWithDescription.BackColor = System.Drawing.Color.Transparent;
+                ddlEquipment.BackColor = System.Drawing.Color.Transparent;
+                ddlActivity.BackColor = System.Drawing.Color.Transparent;
                 ddlHours.BackColor = System.Drawing.Color.Transparent;
 
                 if (ddlJOBNos.SelectedIndex > 0)
@@ -515,7 +542,11 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                 {
                     imgBtnAddNewRecord.Visible = false;
                     ddlJOBNos.Enabled = false;
-                    ddlSubitems.Enabled = false;
+                    //ddlSubitems.Enabled = false;
+                    ddlPONo.Enabled = false;
+                    ddlProductCodeWithDescription.Enabled = false;
+                    ddlEquipment.Enabled = false;
+                    ddlActivity.Enabled = false;
                     txtJOBNo.Enabled = false;
                     txtItemName.Enabled = false;
                     txtJOBNo.BackColor = System.Drawing.Color.LightPink;
@@ -534,7 +565,11 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                 else
                 {
                     ddlJOBNos.Enabled = true;
-                    ddlSubitems.Enabled = true;
+                    //ddlSubitems.Enabled = true;
+                    ddlPONo.Enabled = true;
+                    ddlProductCodeWithDescription.Enabled = true;
+                    ddlEquipment.Enabled = true;
+                    ddlActivity.Enabled = true;
                     imgBtnAddNewRecord.Visible = true;
                     txtJOBNo.Enabled = true;
                     txtItemName.Enabled = true;
@@ -582,6 +617,12 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
             dt.Columns.Add("JOB_NO1", typeof(string));
             dt.Columns.Add("ITEM_NAME", typeof(string));
             dt.Columns.Add("SUBITEM_DESC", typeof(string));
+
+            dt.Columns.Add("PO_NO", typeof(string));
+            dt.Columns.Add("PRODCODE", typeof(string));
+            dt.Columns.Add("EQUIPMENT_ID", typeof(int));
+            dt.Columns.Add("ACTIVITY_ID", typeof(int));
+
             //dt.Columns.Add("ACTIVITY_MATRIX", typeof(string));
 
             dt.Columns.Add("ENTRY_DATE", typeof(string));
@@ -668,7 +709,11 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                             TextBox txtJOBNo = (TextBox)gr.FindControl("txtJOBNo");
                             TextBox txtItemName = (TextBox)gr.FindControl("txtItemName");
 
-                            DropDownList ddlSubitems = (DropDownList)gr.FindControl("ddlSubitems");
+                            //DropDownList ddlSubitems = (DropDownList)gr.FindControl("ddlSubitems");
+                            DropDownList ddlPONo = (DropDownList)gr.FindControl("ddlPONo");
+                            DropDownList ddlProductCodeWithDescription = (DropDownList)gr.FindControl("ddlProductCodeWithDescription");
+                            DropDownList ddlEquipment = (DropDownList)gr.FindControl("ddlEquipment");
+                            DropDownList ddlActivity = (DropDownList)gr.FindControl("ddlActivity");
                             //TextBox txtActivityMatrix = (TextBox)gr.FindControl("txtActivityMatrix");
 
                             Label lblEntryDate = (Label)gr.FindControl("lblEntryDate");
@@ -714,8 +759,20 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                             if (!string.IsNullOrEmpty(txtItemName.Text))
                                 dr["ITEM_NAME"] = Convert.ToString(txtItemName.Text).Trim();
 
-                            if (ddlSubitems.SelectedIndex > 0)
-                                dr["SUBITEM_DESC"] = Convert.ToString(ddlSubitems.SelectedValue);
+                            //if (ddlSubitems.SelectedIndex > 0)
+                            //    dr["SUBITEM_DESC"] = Convert.ToString(ddlSubitems.SelectedValue);
+
+                            if (ddlPONo.SelectedIndex > 0)
+                                dr["PO_NO"] = Convert.ToString(ddlPONo.SelectedValue);
+
+                            if (ddlProductCodeWithDescription.SelectedIndex > 0)
+                                dr["PRODCODE"] = Convert.ToString(ddlProductCodeWithDescription.SelectedValue);
+
+                            if (ddlEquipment.SelectedIndex > 0)
+                                dr["EQUIPMENT_ID"] = Convert.ToString(ddlEquipment.SelectedValue);
+
+                            if (ddlActivity.SelectedIndex > 0)
+                                dr["ACTIVITY_ID"] = Convert.ToString(ddlActivity.SelectedValue);
 
                             //if (!string.IsNullOrEmpty(txtActivityMatrix.Text))
                             //    dr["ACTIVITY_MATRIX"] = txtActivityMatrix.Text;
@@ -1460,16 +1517,20 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
 
     #region METHODS[=======================]
 
-    private void BindJOBNo(int unitID)
+    private void BindJobNoWithPrimaryData(int unitID)
     {
         try
         {
-            //dsJOBNo = objTimesheet.GetDetailsBySP("sp_get_distinct_job_no");
-            dsJOBNo = objTimesheet.GetLOTJOBs(unitID);
+            dsJOBNo = objTimesheet.GetWokerTimeSheetPrimaryData(unitID);
             if (dsJOBNo.Tables.Count > 0 && dsJOBNo.Tables[0].Rows.Count > 0)
             {
                 Session["dtJOBNo"] = dsJOBNo.Tables[0];
-                Session["dtSubitems"] = dsJOBNo.Tables[1];
+                Session["dtPONo"] = dsJOBNo.Tables[1];
+                Session["dtProdducts"] = dsJOBNo.Tables[2];
+                Session["dtEquipment"] = dsJOBNo.Tables[3];
+                Session["dtActivity"] = dsJOBNo.Tables[4];
+
+
 
                 ddlJOBNo.DataSource = dsJOBNo.Tables[0];
                 ddlJOBNo.DataTextField = "JOB_NO";
@@ -1480,7 +1541,10 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
             else
             {
                 Session["dtJOBNo"] = null;
-                Session["dtSubitems"] = null;
+                Session["dtPONo"] = null;
+                Session["dtProdducts"] = null;
+                Session["dtEquipment"] = null;
+                Session["dtActivity"] = null;
             }
         }
         catch (Exception ex)
@@ -1498,6 +1562,18 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
             dsUnit = objCommon.GetUnit();
             if (dsUnit.Tables.Count > 0 && dsUnit.Tables[0].Rows.Count > 0)
             {
+                //DataTable dtUnit = new DataTable();
+                //dtUnit.Columns.Add("UNIT_ID", typeof(int));
+                //dtUnit.Columns.Add("UNIT_NAME", typeof(string));
+
+                //foreach (DataRow item in dsUnit.Tables[0].Rows)
+                //{
+                //    if (Convert.ToInt32(item["UNIT_ID"]) == 1 || Convert.ToInt32(item["UNIT_ID"]) == 4)
+                //    {
+                //        dtUnit.Rows.Add(item);
+                //    }
+                //}
+
                 ddlUnit.DataSource = dsUnit.Tables[0];
                 ddlUnit.DataTextField = "UNIT_NAME";
                 ddlUnit.DataValueField = "UNIT_ID";
@@ -1600,7 +1676,12 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
             dtTemp.Columns.Add("JOB_NO1", typeof(string));
             dtTemp.Columns.Add("ITEM_NAME", typeof(string));
 
-            dtTemp.Columns.Add("SUBITEM_DESC", typeof(string));
+            //dtTemp.Columns.Add("SUBITEM_DESC", typeof(string));
+            dtTemp.Columns.Add("PO_NO", typeof(string));
+            dtTemp.Columns.Add("PRODCODE", typeof(string));
+            dtTemp.Columns.Add("EQUIPMENT_ID", typeof(int));
+            dtTemp.Columns.Add("ACTIVITY_ID", typeof(int));
+
             //dtTemp.Columns.Add("ACTIVITY_MATRIX", typeof(string));
 
             dtTemp.Columns.Add("ENTRY_DATE", typeof(string));
@@ -1686,7 +1767,12 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                     else
                         drTemp["ITEM_NAME"] = string.Empty;
 
-                    drTemp["SUBITEM_DESC"] = string.Empty;
+                    //drTemp["SUBITEM_DESC"] = string.Empty;
+                    drTemp["PO_NO"] = string.Empty;
+                    drTemp["PRODCODE"] = string.Empty;
+                    drTemp["EQUIPMENT_ID"] = 0;
+                    drTemp["ACTIVITY_ID"] = 0;
+
                     //drTemp["ACTIVITY_MATRIX"] = string.Empty;
 
                     drTemp["ENTRY_DATE"] = drWorder["ENTRY_DATE"];
@@ -1741,7 +1827,7 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                 gvWorkerTimesheetList.DataBind();
                 lblRecords.Text = "Records[" + gvWorkerTimesheetList.Rows.Count + "]";
 
-                SuccessMessage("No attendance found or timesheet hours saved successfully of " + Convert.ToString(hdDate.Value) + "...!!");
+                SuccessMessage("No attendance/timesheet hours found of " + Convert.ToString(hdDate.Value) + "...!!");
             }
         }
         catch (Exception ex)
@@ -1759,6 +1845,12 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
             string jobNo = string.Empty;
 
             string subitemDesc = string.Empty;
+            string PONo = string.Empty;
+            string productCode = string.Empty;
+            string productCodeWithName = string.Empty;
+            int equipmentId = 0;
+            string equipmentName = string.Empty;
+            int activityId = 0;
             string activityMatrix = string.Empty;
 
             string entryDate = string.Empty;
@@ -1837,7 +1929,13 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                             TextBox txtJOBNo = gr.FindControl("txtJOBNo") as TextBox;
                             DropDownList ddlHours = gr.FindControl("ddlHours") as DropDownList;
                             DropDownList ddlMins = gr.FindControl("ddlMins") as DropDownList;
-                            DropDownList ddlSubitems = gr.FindControl("ddlSubitems") as DropDownList;
+
+                            //DropDownList ddlSubitems = gr.FindControl("ddlSubitems") as DropDownList;
+                            DropDownList ddlPONo = gr.FindControl("ddlPONo") as DropDownList;
+                            DropDownList ddlProductCodeWithDescription = gr.FindControl("ddlProductCodeWithDescription") as DropDownList;
+                            DropDownList ddlEquipment = gr.FindControl("ddlEquipment") as DropDownList;
+                            DropDownList ddlActivity = gr.FindControl("ddlActivity") as DropDownList;
+
                             //TextBox txtActivityMatrix = gr.FindControl("txtActivityMatrix") as TextBox;
                             TextBox txtItemName = gr.FindControl("txtItemName") as TextBox;
                             Label lblEntryDate = gr.FindControl("lblEntryDate") as Label;
@@ -1886,12 +1984,46 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
 
 
 
-                                if (ddlSubitems.SelectedIndex > 0)
-                                    subitemDesc = Convert.ToString(ddlSubitems.SelectedItem.Text);
-                                else if (!string.IsNullOrEmpty(txtItemName.Text))
-                                    subitemDesc = Convert.ToString(txtItemName.Text);
+                                //if (ddlSubitems.SelectedIndex > 0)
+                                //    subitemDesc = Convert.ToString(ddlSubitems.SelectedItem.Text);
+                                //else if (!string.IsNullOrEmpty(txtItemName.Text))
+                                //    subitemDesc = Convert.ToString(txtItemName.Text);
+                                //else
+                                //    subitemDesc = string.Empty;
+
+
+                                if (ddlPONo.SelectedIndex > 0)
+                                    PONo = Convert.ToString(ddlPONo.SelectedValue);
                                 else
-                                    subitemDesc = string.Empty;
+                                    PONo = string.Empty;
+
+                                if (ddlProductCodeWithDescription.SelectedIndex > 0)
+                                {
+                                    productCode = Convert.ToString(ddlProductCodeWithDescription.SelectedValue);
+                                    productCodeWithName = Convert.ToString(ddlProductCodeWithDescription.SelectedItem.Text);
+                                }
+                                else
+                                {
+                                    productCode = string.Empty;
+                                    productCodeWithName = string.Empty;
+                                }
+
+                                if (ddlEquipment.SelectedIndex > 0)
+                                {
+                                    equipmentId = Convert.ToInt32(ddlEquipment.SelectedValue);
+                                    equipmentName = Convert.ToString(ddlEquipment.SelectedItem.Text);
+                                }
+                                else
+                                {
+                                    equipmentId = 0;
+                                    equipmentName = string.Empty;
+                                }
+
+                                if (ddlActivity.SelectedIndex > 0)
+                                    activityId = Convert.ToInt32(ddlActivity.SelectedValue);
+                                else
+                                    activityId = 0;
+
 
                                 //if (!string.IsNullOrEmpty(txtActivityMatrix.Text))
                                 //    activityMatrix = Convert.ToString(txtActivityMatrix.Text);
@@ -1976,26 +2108,22 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
 
 
                                         insertQuery += "('" + employeeCode + "','" +
+                                                              jobNo.Trim() + "','" +
+                                                              PONo.Trim() + "','" +
+                                                              productCode.Trim() + "','" +
+                                                              productCodeWithName.Trim() + "'," +
+                                                              equipmentId + ",'" +
+                                                              equipmentName.Trim() + "'," +
+                                                              activityId + ",'" +
                                                               entryDate + "','" +
-                                                              jobNo + "','" +
-                                                              nas + "','" +
-                                                              nas + "','" +
-                                                              subitemDesc + "','" +
-                                                              nas + "','" +
-                                                              nas + "'," +
-                                                              nai + ",'" +
-                                                              activityMatrix + "','" +
                                                               inTime + "','" +
                                                               outTime + "','" +
                                                               hours + "','" +
-                                                              otHours + "','" +
                                                               workingHours + "','" +
-                                                              remarks + "'," +
-
+                                                              otHours + "','" +
+                                                              remarks.Trim() + "'," +
                                                               Convert.ToInt32(Session["EMP_RECORD_ID"]) + ",GETDATE()),";
                                         serialNo += lblSerialNo.Text + ",";
-
-
                                     }
                                 }
                             }

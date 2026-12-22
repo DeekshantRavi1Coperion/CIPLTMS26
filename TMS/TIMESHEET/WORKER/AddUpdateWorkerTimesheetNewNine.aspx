@@ -842,18 +842,68 @@
 
                         <asp:TemplateField HeaderText="JOB No">
                             <ItemTemplate>
-                                <asp:DropDownList ID="ddlJOBNo" Width="150px" Height="26px" runat="server"
+                                <asp:DropDownList ID="ddlJOBNo"
+                                    CssClass="form-control"
+                                    Width="150px"
+                                    runat="server"
                                     OnSelectedIndexChanged="ddlJOBNo_SelectedIndexChanged" AutoPostBack="true">
                                 </asp:DropDownList>
                             </ItemTemplate>
                         </asp:TemplateField>
 
-                        <asp:TemplateField HeaderText="Item Name">
+
+                        <asp:TemplateField HeaderText="PO No(Open)">
                             <ItemTemplate>
-                                <asp:DropDownList ID="ddlSubitems" Width="250px" Height="26px" runat="server">
+                                <asp:DropDownList ID="ddlPONo"
+                                    CssClass="form-control"
+                                    Width="150px"
+                                    runat="server"
+                                    OnSelectedIndexChanged="ddlPONo_SelectedIndexChanged"
+                                    AutoPostBack="true">
                                 </asp:DropDownList>
                             </ItemTemplate>
                         </asp:TemplateField>
+
+
+                        <asp:TemplateField HeaderText="Product Code - Description">
+                            <ItemTemplate>
+                                <asp:DropDownList ID="ddlProductCodeWithDescription"
+                                    CssClass="form-control"
+                                    Width="150px"
+                                    runat="server">
+                                </asp:DropDownList>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+
+                        <asp:TemplateField HeaderText="Equipment">
+                            <ItemTemplate>
+                                <asp:DropDownList ID="ddlEquipment"
+                                    CssClass="form-control"
+                                    Width="150px"
+                                    runat="server">
+                                </asp:DropDownList>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+
+                        <asp:TemplateField HeaderText="Activity">
+                            <ItemTemplate>
+                                <asp:DropDownList ID="ddlActivity"
+                                    CssClass="form-control"
+                                    Width="150px"
+                                    runat="server">
+                                </asp:DropDownList>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+
+                        <%--<asp:TemplateField HeaderText="Item Name">
+                            <ItemTemplate>
+                                <asp:DropDownList ID="ddlSubitems" 
+                                    CssClass="form-control"
+                                    Width="200px"
+                                    runat="server">
+                                </asp:DropDownList>
+                            </ItemTemplate>
+                        </asp:TemplateField>--%>
 
                         <asp:TemplateField HeaderText="JOB No" Visible="false">
                             <ItemTemplate>
@@ -916,7 +966,10 @@
 
                         <asp:TemplateField HeaderText="Adjustment Hours">
                             <ItemTemplate>
-                                <asp:DropDownList ID="ddlHours" runat="server" Width="96%" OnSelectedIndexChanged="ddlHours_SelectedIndexChanged"
+                                <asp:DropDownList ID="ddlHours" runat="server"
+                                    Width="96%"
+                                    CssClass="form-control"
+                                    OnSelectedIndexChanged="ddlHours_SelectedIndexChanged"
                                     AutoPostBack="true">
                                     <asp:ListItem Text="00" Value="0" />
                                     <asp:ListItem Text="01" Value="1" />
@@ -944,7 +997,10 @@
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="Adjustment Minuts">
                             <ItemTemplate>
-                                <asp:DropDownList ID="ddlMins" runat="server" Width="96%" OnSelectedIndexChanged="ddlMins_SelectedIndexChanged"
+                                <asp:DropDownList ID="ddlMins" runat="server"
+                                    Width="96%"
+                                    CssClass="form-control"
+                                    OnSelectedIndexChanged="ddlMins_SelectedIndexChanged"
                                     BackColor="Transparent" AutoPostBack="true">
                                     <asp:ListItem Text="00" Value="0" />
                                     <asp:ListItem Text="01" Value="1" />
@@ -1027,8 +1083,10 @@
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="Remarks">
                             <ItemTemplate>
-                                <asp:TextBox ID="txtRemarks" Width="250px" runat="server" TextMode="MultiLine" Rows="2"
-                                    Columns="50" Text='<%# Eval("REMARKS") %>' CssClass="textboxleftgreen" />
+                                <asp:TextBox ID="txtRemarks"
+                                    runat="server" TextMode="MultiLine" Rows="2"
+                                    Width="300px"
+                                    Columns="50" Text='<%# Eval("REMARKS") %>' CssClass="form-control" />
                             </ItemTemplate>
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="ADD" HeaderStyle-HorizontalAlign="Center" ItemStyle-HorizontalAlign="Center">
@@ -1039,7 +1097,7 @@
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="REMOVE" HeaderStyle-HorizontalAlign="Center" ItemStyle-HorizontalAlign="Center">
                             <ItemTemplate>
-                                <asp:ImageButton ID="imgBtnRemoveRecord" ImageUrl="~/Images/Icons/REMOVE02.png" ToolTip="Remove New Record"
+                                <asp:ImageButton ID="imgBtnRemoveRecord" ImageUrl="~/Images/Icons/REMOVE02.png" ToolTip="Remove Record"
                                     runat="server" CommandArgument="REMOVE" Visible="false" />
                             </ItemTemplate>
                         </asp:TemplateField>

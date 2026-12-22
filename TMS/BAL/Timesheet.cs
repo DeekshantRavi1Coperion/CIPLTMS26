@@ -443,7 +443,7 @@ namespace BAL
             SqlConnection con = new SqlConnection(cipltmsconnectionstring);
             SqlCommand cmd = new SqlCommand();
             SqlParameter rcode = new SqlParameter("@rcode", SqlDbType.Int, 11) { Direction = ParameterDirection.Output };
-            cmd.CommandText = "sp_insert_worker_timesheet";
+            cmd.CommandText = "sp_insert_worker_timesheet_new1";
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Connection = con;
             cmd.Parameters.AddWithValue("@employeecode", employeeCode);
@@ -648,6 +648,26 @@ namespace BAL
             SqlConnection con = new SqlConnection(cipltmsconnectionstring);
             SqlCommand cmd = new SqlCommand();
             cmd.CommandText = "sp_get_distinct_job_no_for_worker_timesheet";//sp_get_worker_timesheet_lot_details
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Connection = con;
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+
+            cmd.Parameters.AddWithValue("@unitid", unitID);
+
+            da.Fill(ds);
+            if (ds != null)
+                return ds;
+
+            return null;
+        }
+
+        public DataSet GetWokerTimeSheetPrimaryData(int unitID)
+        {
+            DataSet ds = new DataSet();
+            string cipltmsconnectionstring = ConnectionString.GetCiplTMSCommonConn();
+            SqlConnection con = new SqlConnection(cipltmsconnectionstring);
+            SqlCommand cmd = new SqlCommand();
+            cmd.CommandText = "sp_get_primary_data_for_worker_timesheet";//sp_get_worker_timesheet_lot_details
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Connection = con;
             SqlDataAdapter da = new SqlDataAdapter(cmd);
