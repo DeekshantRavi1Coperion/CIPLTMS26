@@ -595,6 +595,19 @@
             }
         }
 
+        function ValidateCountryAlert() {
+            var val = document.getElementById('<%=ddlCountryToS.ClientID %>').selectedIndex;
+            if (val == '') {
+                alert('Please select country!');
+                document.getElementById('<%=ddlCountryToS.ClientID %>').style.borderColor = "#F7627F";
+                return true;
+            }
+            else {
+                document.getElementById('<%=ddlCountryToS.ClientID %>').style.borderColor = "";
+                return false;
+            }
+        }
+
         function ValidateState() {
             var countryId = document.getElementById('<%=ddlCountryToS.ClientID %>').selectedIndex;
 
@@ -1168,6 +1181,29 @@
     <%--/*Apply Validation Functions===========================================================*/--%>
     <script type="text/Javascript">
 
+        function ValidateAllRevision() {
+            var check = true;
+
+            if (ValidateCountry()) { check = false; }
+
+            if (check) {
+                if (confirm("Would you like to save Vendor Revision?")) {
+                    document.getElementById('<%=hdConfirmValue.ClientID %>').value = "1";
+                    return true;
+                }
+                else {
+                    document.getElementById('<%=hdConfirmValue.ClientID %>').value = "0";
+                    return false;
+                }
+            }
+            else {
+                return false;
+            }
+
+            return check;
+        }
+
+
         <%--function ValidateAll() {
             var check = true;
 
@@ -1238,7 +1274,7 @@
             if (ValidateAddress1()) { check = false; }
             if (ValidateCity()) { check = false; }
             if (ValidateState()) { check = false; }
-            if (ValidateCountry()) { check = false; }
+            if (ValidateCountryAlert()) { check = false; }
             if (ValidateOtherState()) { check = false; }
             if (ValidatePhone()) { check = false; }
             if (ValidateEmail()) { check = false; }
@@ -1416,31 +1452,35 @@
 
         function ShowBillingAddressPopup() {
 
-            var addressCounts = document.getElementById('<%= hdBillingAddressCounts.ClientID %>').value;
+            var check = true;
 
-            if (addressCounts >= 1) {
-                document.getElementById('<%= chkIsDefaultBillingAddressToS.ClientID %>').disabled = false;
-            }
-            else {
-                document.getElementById('<%= chkIsDefaultBillingAddressToS.ClientID %>').disabled = true;
-            }
+            if (ValidateCountry()) { check = false; }
 
-            var panNo = document.getElementById('<%= txtPANNumberToS.ClientID %>').value;
+            if (check) {
+                var addressCounts = document.getElementById('<%= hdBillingAddressCounts.ClientID %>').value;
 
-            if (panNo != '') {
-                document.getElementById('<%= txtPANToSS.ClientID %>').value = panNo;
+                if (addressCounts >= 1) {
+                    document.getElementById('<%= chkIsDefaultBillingAddressToS.ClientID %>').disabled = false;
+                }
+                else {
+                    document.getElementById('<%= chkIsDefaultBillingAddressToS.ClientID %>').disabled = true;
+                }
+
+                var panNo = document.getElementById('<%= txtPANNumberToS.ClientID %>').value;
+
+                if (panNo != '') {
+                    document.getElementById('<%= txtPANToSS.ClientID %>').value = panNo;
 
                 //document.getElementById('<%= ddlCountryToS.ClientID %>').value = "95";
 
-                document.getElementById('<%= hdBillingAddressUpdationFlag.ClientID %>').value = '0';
-                document.getElementById('<%= btnAddUpdateAddressToList.ClientID %>').value = 'Add Address';
-                $find('<%= mpeAddBillingAddress.ClientID %>').show();
+                    document.getElementById('<%= hdBillingAddressUpdationFlag.ClientID %>').value = '0';
+                    document.getElementById('<%= btnAddUpdateAddressToList.ClientID %>').value = 'Add Address';
+                    $find('<%= mpeAddBillingAddress.ClientID %>').show();
+                }
+                else {
+                    alert('Please enter PAN No. !')
+                }
             }
-            else {
-                alert('Please enter PAN No. !')
-            }
-
-
         }
 
         function ShowContactPersonPopup() {
@@ -2742,19 +2782,19 @@
 
                 <div class="full-width button-group">
 
-                <label>Checker:</label>
-                <asp:DropDownList ID="ddlCheckerToS" runat="server" CssClass="form-control">
-                </asp:DropDownList>
+                    <label>Checker:</label>
+                    <asp:DropDownList ID="ddlCheckerToS" runat="server" CssClass="form-control">
+                    </asp:DropDownList>
 
-                <asp:Button ID="btnReviseVendor" runat="server" Width="100%" Text="Save Vendor Revision" CssClass="button"
-                    OnClick="btnReviseVendor_Click" OnClientClick="return ValidateAllRevision();" />
-            </div>
+                    <asp:Button ID="btnReviseVendor" runat="server" Width="100%" Text="Save Vendor Revision" CssClass="button"
+                        OnClick="btnReviseVendor_Click" OnClientClick="return ValidateAllRevision();" />
+                </div>
 
-            <div class="full-width">
-                <asp:Panel ID="pnlUpdateMsg" Visible="true" runat="server" Height="50px">
-                    <asp:Label ID="lblUpdateMsg" runat="server" Font-Bold="True" Font-Size="Large" />
-                </asp:Panel>
-            </div>
+                <div class="full-width">
+                    <asp:Panel ID="pnlUpdateMsg" Visible="true" runat="server" Height="50px">
+                        <asp:Label ID="lblUpdateMsg" runat="server" Font-Bold="True" Font-Size="Large" />
+                    </asp:Panel>
+                </div>
 
             </fieldset>
         </div>

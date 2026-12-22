@@ -4105,6 +4105,11 @@ public partial class VENDOR_CUSTOMER_MGMT_VENDOR_VendorsListRevision : System.We
             BindCountrysToS();
             if (Convert.ToInt32(dtBillingAddress.Rows[0]["COUNTRY_ID"]) > 0)
                 ddlCountryToS.SelectedValue = Convert.ToString(dtBillingAddress.Rows[0]["COUNTRY_ID"]);
+            else
+            {
+                ddlCountryToS.SelectedIndex = 0;
+                ddlCountryToS.Enabled = true;
+            }
 
             BindStatesToS();
 
