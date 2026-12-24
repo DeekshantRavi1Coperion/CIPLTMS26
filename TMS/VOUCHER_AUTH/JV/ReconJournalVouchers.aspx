@@ -803,13 +803,14 @@
                         <asp:TemplateField
                             HeaderText="Select"
                             HeaderStyle-HorizontalAlign="Center"
-                            ItemStyle-HorizontalAlign="Center">
+                            ItemStyle-HorizontalAlign="Center" Visible="false">
                             <ItemTemplate>
                                 <asp:CheckBox runat="server" ID="chkSelectVoucher" />
                             </ItemTemplate>
                         </asp:TemplateField>
 
-                        <asp:TemplateField HeaderText="Local Files" HeaderStyle-HorizontalAlign="Center" ItemStyle-HorizontalAlign="Center">
+                        <asp:TemplateField HeaderText="Local Files" HeaderStyle-HorizontalAlign="Center" ItemStyle-HorizontalAlign="Center"
+                            Visible="false">
                             <ItemTemplate>
 
                                 <table width="10%" id="tblViewFolderDocuments" runat="server">

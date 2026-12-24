@@ -203,6 +203,112 @@ namespace BAL
             return null;
         }
 
+        public int UploadVoucherDocs(
+            string voucherNoToAS,
+            int voucherTypeIdToAS,
+            string fileNameToAS1, 
+            byte[] fileBytesToAS1, 
+            string fileNameToAS2, 
+            byte[] fileBytesToAS2, 
+            string fileNameToAS3, 
+            byte[] fileBytesToAS3, 
+            string fileNameToAS4, 
+            byte[] fileBytesToAS4, 
+            string fileNameToAS5, 
+            byte[] fileBytesToAS5,
+            int CreatedBy)
+        {
+            string cipltmsconnectionstring = ConnectionString.GetCiplTMSCommonConn();
+            SqlConnection con = new SqlConnection(cipltmsconnectionstring);
+            SqlCommand cmd = new SqlCommand();
+            SqlParameter rCode = new SqlParameter("@RCode", SqlDbType.Int) { Direction = ParameterDirection.Output };
+            cmd.CommandText = "[dbVoucher].[sp_upload_voucher_docs]";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Connection = con;
+
+            cmd.Parameters.AddWithValue("@VoucherNo", voucherNoToAS);
+            cmd.Parameters.AddWithValue("@VoucherTypeId", voucherTypeIdToAS);
+
+            if (fileBytesToAS1 != null)
+            {
+                cmd.Parameters.AddWithValue("@FileName1", fileNameToAS1);
+                cmd.Parameters.AddWithValue("@FileBytes1", fileBytesToAS1);
+            }
+            else
+            {
+                cmd.Parameters.AddWithValue("@FileBytes1", System.Data.SqlTypes.SqlBinary.Null);
+                cmd.Parameters.AddWithValue("@FileName1", "");
+            }
+
+            if (fileBytesToAS2 != null)
+            {
+                cmd.Parameters.AddWithValue("@FileName2", fileNameToAS2);
+                cmd.Parameters.AddWithValue("@FileBytes2", fileBytesToAS2);
+            }
+            else
+            {
+                cmd.Parameters.AddWithValue("@FileBytes2", System.Data.SqlTypes.SqlBinary.Null);
+                cmd.Parameters.AddWithValue("@FileName2", "");
+            }
+
+            if (fileBytesToAS3 != null)
+            {
+                cmd.Parameters.AddWithValue("@FileName3", fileNameToAS3);
+                cmd.Parameters.AddWithValue("@FileBytes3", fileBytesToAS3);
+            }
+            else
+            {
+                cmd.Parameters.AddWithValue("@FileBytes3", System.Data.SqlTypes.SqlBinary.Null);
+                cmd.Parameters.AddWithValue("@FileName3", "");
+            }
+
+            if (fileBytesToAS4 != null)
+            {
+                cmd.Parameters.AddWithValue("@FileName4", fileNameToAS4);
+                cmd.Parameters.AddWithValue("@FileBytes4", fileBytesToAS4);
+            }
+            else
+            {
+                cmd.Parameters.AddWithValue("@FileBytes4", System.Data.SqlTypes.SqlBinary.Null);
+                cmd.Parameters.AddWithValue("@FileName4", "");
+            }
+
+            if (fileBytesToAS5 != null)
+            {
+                cmd.Parameters.AddWithValue("@FileName5", fileNameToAS5);
+                cmd.Parameters.AddWithValue("@FileBytes5", fileBytesToAS5);
+            }
+            else
+            {
+                cmd.Parameters.AddWithValue("@FileBytes5", System.Data.SqlTypes.SqlBinary.Null);
+                cmd.Parameters.AddWithValue("@FileName5", "");
+            }
+
+            cmd.Parameters.AddWithValue("@CreatedBy", CreatedBy);
+
+            cmd.Parameters.Add(rCode);
+            try
+            {
+                if (con.State == ConnectionState.Closed)
+                {
+                    con.Open();
+                }
+                cmd.ExecuteNonQuery();
+                int value = Convert.ToInt32(rCode.Value);
+                con.Close();
+                con.Dispose();
+                return value;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                con.Close();
+                con.Dispose();
+            }
+        }
 
         public DataSet GetVoucherDOCS(int Pid, int TypeID, string ChallanNo)
         {

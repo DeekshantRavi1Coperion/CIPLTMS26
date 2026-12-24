@@ -502,7 +502,7 @@ public partial class VOUCHER_AUTH_SIV_ApproveSaleInvoiceVouchers : System.Web.UI
             {
                 if (!string.IsNullOrEmpty(uploadFileAttachmentToAS3.PostedFile.FileName))
                 {
-                    _FileBytesToAS3 = GetFileBytes(uploadFileAttachmentToAS3.PostedFile.FileName, uploadFileAttachmentToAS2.PostedFile.InputStream);
+                    _FileBytesToAS3 = GetFileBytes(uploadFileAttachmentToAS3.PostedFile.FileName, uploadFileAttachmentToAS3.PostedFile.InputStream);
                 }
                 else _FileBytesToAS3 = null;
             }
