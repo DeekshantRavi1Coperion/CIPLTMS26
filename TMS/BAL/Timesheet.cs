@@ -265,13 +265,21 @@ namespace BAL
         }
 
 
-        public DataSet GetWorkerListAll(string entryDate,string prevDate, int unitID, int supervisorID, int projectWorkerID, int companyID, int excludeMissedPunch, int empRecordID)
+        public DataSet GetWorkerListAll(string entryDate,
+                                        string prevDate, 
+                                        int unitID, 
+                                        int supervisorID, 
+                                        int projectWorkerID, 
+                                        int companyID, 
+                                        int excludeMissedPunch, 
+                                        int excludeFullySubmitedHours,
+                                        int empRecordID)
         {
             DataSet ds = new DataSet();
             string cipltmsconnectionstring = ConnectionString.GetCiplTMSCommonConn();
             SqlConnection con = new SqlConnection(cipltmsconnectionstring);
             SqlCommand cmd = new SqlCommand();
-            cmd.CommandText = "sp_get_worker_timesheet_list_by_all02";//sp_get_worker_list_by_unit_id
+            cmd.CommandText = "[dbo].[sp_get_worker_timesheet_list_by_all04]";//sp_get_worker_list_by_unit_id
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Connection = con;
             SqlDataAdapter da = new SqlDataAdapter(cmd);
@@ -285,6 +293,7 @@ namespace BAL
             cmd.Parameters.AddWithValue("@supervisorid", supervisorID);
             cmd.Parameters.AddWithValue("@teammemberid", projectWorkerID);
             cmd.Parameters.AddWithValue("@excludemissedpunch", excludeMissedPunch);
+            cmd.Parameters.AddWithValue("@excludeFullySubmitedHours", excludeFullySubmitedHours);
 
 
             da.Fill(ds);
@@ -410,6 +419,7 @@ namespace BAL
             }
         }
 
+
         public DataSet GetWorkerTimesheetReportNewOne(string startDate, string endDate, string jobNo, int unitID,
                                                     int supervisorID, int projectWorkerID, int empRecordID, int companyID)
         {
@@ -417,7 +427,7 @@ namespace BAL
             string cipltmsconnectionstring = ConnectionString.GetCiplTMSCommonConn();
             SqlConnection con = new SqlConnection(cipltmsconnectionstring);
             SqlCommand cmd = new SqlCommand();
-            cmd.CommandText = "sp_get_worker_timesheet_report01";//sp_get_worker_timesheet01
+            cmd.CommandText = "[dbo].[sp_get_worker_timesheet_report02]";//sp_get_worker_timesheet01
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Connection = con;
             SqlDataAdapter da = new SqlDataAdapter(cmd);
@@ -480,7 +490,7 @@ namespace BAL
             string cipltmsconnectionstring = ConnectionString.GetCiplTMSCommonConn();
             SqlConnection con = new SqlConnection(cipltmsconnectionstring);
             SqlCommand cmd = new SqlCommand();
-            cmd.CommandText = "sp_get_worker_timesheet_detail";
+            cmd.CommandText = "[dbo].[sp_get_worker_timesheet_detail_01]";
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Connection = con;
             SqlDataAdapter da = new SqlDataAdapter(cmd);
@@ -495,7 +505,7 @@ namespace BAL
             return null;
         }
 
-        public int UpdateWorkerTimesheet(int recordID, string recordIDsToRemove, string employeeCode, string entryDate,
+        public int UpdateWorkerTimesheetOld(int recordID, string recordIDsToRemove, string employeeCode, string entryDate,
                                          string jobNo, string equipment, string productionOrderNo, string subitem, string itemName, string tagNo, int activityID,
                                          string inTime, string outTime, string hours, string otHours,
                                          string workingHours, string remarks, int createdBy)
@@ -552,6 +562,84 @@ namespace BAL
                 con.Dispose();
             }
         }
+
+
+
+        public int UpdateWorkerTimesheet(
+            int recordID, 
+            string recordIDSToRemove, 
+            string employeeCode, 
+            string entryDate, 
+            string jobNo, 
+            string poNo, 
+            string productCode, 
+            string productCodeWithDesc, 
+            int equipmentId, 
+            string equipment, 
+            int activityId, 
+            string inTime, 
+            string outTime, 
+            string hours, 
+            string workingHours, 
+            string otHours, 
+            string remarks, 
+            int currentUserId)
+        {
+            string cipltmsconnectionstring = ConnectionString.GetCiplTMSCommonConn();
+            SqlConnection con = new SqlConnection(cipltmsconnectionstring);
+            SqlCommand cmd = new SqlCommand();
+            SqlParameter rcode = new SqlParameter("@rcode", SqlDbType.Int, 11) { Direction = ParameterDirection.Output };
+            cmd.CommandText = "[dbo].[sp_update_worker_timesheet_01]";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Connection = con;
+
+            cmd.Parameters.AddWithValue("@recordid", recordID);
+            cmd.Parameters.AddWithValue("@recordidstoremove", recordIDSToRemove);
+            cmd.Parameters.AddWithValue("@employeecode", employeeCode);
+            cmd.Parameters.AddWithValue("@entrydate", entryDate);
+            cmd.Parameters.AddWithValue("@jobno", jobNo);
+
+            cmd.Parameters.AddWithValue("@poNo", poNo);
+            cmd.Parameters.AddWithValue("@productCode", productCode);
+            cmd.Parameters.AddWithValue("@productCodeWithDesc", productCodeWithDesc);
+            cmd.Parameters.AddWithValue("@equipmentId", equipmentId);
+            
+            cmd.Parameters.AddWithValue("@equipment", equipment);
+            cmd.Parameters.AddWithValue("@activityid", activityId);
+            cmd.Parameters.AddWithValue("@intime", inTime);
+            cmd.Parameters.AddWithValue("@outtime", outTime);
+            cmd.Parameters.AddWithValue("@hours", hours);
+            cmd.Parameters.AddWithValue("@workinghours", workingHours);
+            cmd.Parameters.AddWithValue("@othours", otHours);
+            cmd.Parameters.AddWithValue("@remarks", remarks);
+            cmd.Parameters.AddWithValue("@createdby", currentUserId);
+
+
+            cmd.Parameters.Add(rcode);
+            try
+            {
+                if (con.State == ConnectionState.Closed)
+                {
+                    con.Open();
+                }
+                cmd.ExecuteNonQuery();
+                int value = Convert.ToInt32(rcode.Value);
+                con.Close();
+                con.Dispose();
+                return value;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                con.Close();
+                con.Dispose();
+            }
+        }
+
+
 
         public int RemoveTimesheetRecord(int recordID, int createdBy)
         {
@@ -884,6 +972,6 @@ namespace BAL
             }
         }
 
-
+        
     }
 }

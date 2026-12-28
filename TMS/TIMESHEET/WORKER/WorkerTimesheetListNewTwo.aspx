@@ -415,7 +415,7 @@
         PopupControlID="pnlpopup" CancelControlID="imgBtnCancel" BackgroundCssClass="modalBackground">
     </asp:ModalPopupExtender>
     <asp:Panel ID="pnlpopup" runat="server"
-        CssClass="popup-pdf">
+        CssClass="popup-edit">
         <table width="100%">
             <tr>
                 <td align="right">

@@ -10,88 +10,11 @@
     <link href="../../Styles/HomeNew.css" rel="stylesheet" type="text/css" />--%>
 
     <link href="../../Styles/form.css" rel="stylesheet" />
-    <%--<link href="../../Styles/filter.css" rel="stylesheet" />--%>
+    <link href="../../Styles/filter.css" rel="stylesheet" />
     <link href="../../Styles/grid.css" rel="stylesheet" />
     <link href="../../Styles/popup.css" rel="stylesheet" />
 
     <link href="../../Styles/ClearCrossInTextbox.css" rel="stylesheet" type="text/css" />
-    <style type="text/css">
-        .modalBackground {
-            background-color: Gray;
-            filter: alpha(opacity=80);
-            opacity: 0.8;
-            z-index: 1000;
-        }
-
-        .style1 {
-            width: 10px;
-        }
-    </style>
-
-    <style type="text/css">
-        .textboxleft {
-            width: 100%;
-            padding: 5px 10px;
-            margin: 1px 0;
-            box-sizing: border-box;
-            border: none;
-            display: inline-block;
-            text-align: left;
-            border-radius: 4px;
-            /*background-color: #D8D8D8;*/
-            background-color: transparent;
-        }
-
-        .textboxleftgreen {
-            width: 100%;
-            padding: 5px 10px;
-            margin: 1px 0;
-            box-sizing: border-box;
-            border: none;
-            display: inline-block;
-            text-align: left;
-            border-radius: 4px;
-            /*background-color: #D8D8D8;*/
-            background-color: lightyellow;
-        }
-
-        .textboxcenter {
-            width: 70px;
-            padding: 5px 10px;
-            margin: 1px 0;
-            box-sizing: border-box;
-            border: none;
-            display: inline-block;
-            text-align: center;
-            border-radius: 4px;
-            /*background-color: #D8D8D8;*/
-            background-color: transparent;
-        }
-
-        .textboxright {
-            width: 100%;
-            padding: 5px 10px;
-            margin: 0px 0;
-            box-sizing: border-box;
-            border: none;
-            display: inline-block;
-            text-align: right;
-            border-radius: 4px;
-            background-color: transparent;
-        }
-
-        .textboxrightsmall {
-            width: 90px;
-            padding: 5px 10px;
-            margin: 0px 0;
-            box-sizing: border-box;
-            border: none;
-            display: inline-block;
-            text-align: right;
-            border-radius: 4px;
-            background-color: transparent;
-        }
-    </style>
 
     <script type="text/Javascript">
         function preventInput(event) {
@@ -673,135 +596,154 @@
     <asp:HiddenField ID="hdIsNewRecord" Value="0" runat="server" />
 
 
-    <div class="form-entry-container">
-        <fieldset class="form-card">
-            <legend>Add Worker Timesheet</legend>
+    <div class="page-layout">
 
-            <div class="form-grid form-grid-2">
+        <div class="filter-grid-container">
+            <fieldset class="filter-card">
+                <legend>Add Worker Timesheet</legend>
 
-                <label>Unit</label>
-                <asp:DropDownList ID="ddlUnit" runat="server"
-                    CssClass="form-control"
-                    OnSelectedIndexChanged="ddlUnit_SelectedIndexChanged" AutoPostBack="true">
-                </asp:DropDownList>
+                <div class="form-filter-grid">
+                    <label>Unit</label>
+                    <asp:DropDownList ID="ddlUnit" runat="server"
+                        CssClass="form-control"
+                        OnSelectedIndexChanged="ddlUnit_SelectedIndexChanged" AutoPostBack="true">
+                    </asp:DropDownList>
 
-                <label>JOB No.</label>
-                <asp:DropDownList ID="ddlJOBNo" runat="server"
-                    CssClass="form-control">
-                </asp:DropDownList>
+                    <label>JOB No.</label>
+                    <asp:DropDownList ID="ddlJOBNo" runat="server"
+                        CssClass="form-control">
+                    </asp:DropDownList>
 
-                <label>Entry Date</label>
-                <table width="100%">
-                    <tr>
-                        <td>
-                            <asp:TextBox ID="txtDate" runat="server" ReadOnly="true"
-                                CssClass="form-control"></asp:TextBox>
-                            <asp:HiddenField ID="hdDate" runat="server" />
-                            <asp:HiddenField ID="hdCurrentDate" runat="server" />
-                            <asp:CalendarExtender ID="calendarDate" PopupButtonID="imgbtnDate" runat="server"
-                                TargetControlID="txtDate" Format="dd-MMM-yyyy" OnClientDateSelectionChanged="clientChanged">
-                            </asp:CalendarExtender>
-                        </td>
-                        <td align="right">
-                            <asp:ImageButton ID="imgbtnDate" runat="server" ImageUrl="~/Images/Calendar2.png"
-                                ToolTip="Start Date Calendar" />
-                        </td>
-                    </tr>
-                </table>
+                    <label>Entry Date</label>
+                    <table width="100%">
+                        <tr>
+                            <td style="width: 90%;">
+                                <asp:TextBox ID="txtDate" runat="server" ReadOnly="true"
+                                    CssClass="form-control"></asp:TextBox>
+                                <asp:HiddenField ID="hdDate" runat="server" />
+                                <asp:HiddenField ID="hdCurrentDate" runat="server" />
+                                <asp:CalendarExtender ID="calendarDate" PopupButtonID="imgbtnDate" runat="server"
+                                    TargetControlID="txtDate" Format="dd-MMM-yyyy" OnClientDateSelectionChanged="clientChanged">
+                                </asp:CalendarExtender>
+                            </td>
+                            <td align="right">
+                                <asp:ImageButton ID="imgbtnDate" runat="server" ImageUrl="~/Images/Calendar2.png"
+                                    ToolTip="Start Date Calendar" />
+                            </td>
+                        </tr>
+                    </table>
 
-                <label>Exclude Missed Punch</label>
-                <asp:CheckBox ID="chkExcludeMissedPunch" runat="server" />
+                    <div class="full-width">
+                        <label>Exclude Missed Punch</label>
+                        <asp:CheckBox ID="chkExcludeMissedPunch" runat="server" />
+                    </div>
 
-                <label>Copy From</label>
+                    <div class="full-width">
+                        <label>Exclude Fully Submitted Timesheets</label>
+                        <asp:CheckBox ID="chkExcludeFullySubmitedHours" runat="server" />
+                    </div>
 
-                <table width="100%">
-                    <tr>
-                        <td>
-                            <asp:DropDownList runat="server" ID="ddlCopyFromDay"
-                                CssClass="form-control"
-                                OnSelectedIndexChanged="ddlCopyFromDay_SelectedIndexChanged"
-                                AutoPostBack="true">
-                                <asp:ListItem Text="Not Applicable" Value="0" />
-                                <asp:ListItem Text="Previous Day" Value="1" />
-                                <asp:ListItem Text="Specific Day" Value="2" />
-                            </asp:DropDownList>
-                        </td>
-                        <td>
-                            <asp:TextBox ID="txtPrevDate" runat="server" ReadOnly="true"
-                                CssClass="form-control"
-                                Visible="false"></asp:TextBox>
-                            <asp:HiddenField ID="hdPrevDate" runat="server" />
-                            <asp:HiddenField ID="hdCurrentPrevDate" runat="server" />
-                            <asp:CalendarExtender ID="calendarPrevDate" PopupButtonID="imgbtnPrevDate" runat="server"
-                                TargetControlID="txtPrevDate" Format="dd-MMM-yyyy" OnClientDateSelectionChanged="clientChangedPrevDate">
-                            </asp:CalendarExtender>
-                        </td>
-                        <td align="right">
-                            <asp:ImageButton ID="imgbtnPrevDate" runat="server" ImageUrl="~/Images/Calendar2.png"
-                                ToolTip="Previous Date Calendar" Visible="false" Height="25PX" Width="25PX" />
+                    <label>Copy From</label>
+                    <asp:DropDownList runat="server" ID="ddlCopyFromDay"
+                        CssClass="form-control"
+                        OnSelectedIndexChanged="ddlCopyFromDay_SelectedIndexChanged"
+                        AutoPostBack="true">
+                        <asp:ListItem Text="Not Applicable" Value="0" />
+                        <asp:ListItem Text="Previous Day" Value="1" />
+                        <asp:ListItem Text="Specific Day" Value="2" />
+                    </asp:DropDownList>
 
-                            <asp:ImageButton ID="imgbtnRefreshDate" runat="server" ImageUrl="~/Images/LOT/undo2.png"
-                                ToolTip="Refresh Previous Date" Visible="false" Height="25PX" Width="25PX"
-                                OnClick="imgbtnRefreshDate_Click" />
-                        </td>
-                    </tr>
-                </table>
+                    <table width="100%">
+                        <tr>
+                            <td style="width: 90%;">
+                                <asp:TextBox ID="txtPrevDate" runat="server" ReadOnly="true"
+                                    CssClass="form-control"
+                                    Visible="false"></asp:TextBox>
+                                <asp:HiddenField ID="hdPrevDate" runat="server" />
+                                <asp:HiddenField ID="hdCurrentPrevDate" runat="server" />
+                                <asp:CalendarExtender ID="calendarPrevDate" PopupButtonID="imgbtnPrevDate" runat="server"
+                                    TargetControlID="txtPrevDate" Format="dd-MMM-yyyy" OnClientDateSelectionChanged="clientChangedPrevDate">
+                                </asp:CalendarExtender>
+                            </td>
+                            <td align="right">
+                                <asp:ImageButton ID="imgbtnPrevDate" runat="server" ImageUrl="~/Images/Calendar2.png"
+                                    ToolTip="Previous Date Calendar" Visible="false" Height="25PX" Width="25PX" />
 
+                                <asp:ImageButton ID="imgbtnRefreshDate" runat="server" ImageUrl="~/Images/LOT/undo2.png"
+                                    ToolTip="Refresh Previous Date" Visible="false" Height="25PX" Width="25PX"
+                                    OnClick="imgbtnRefreshDate_Click" />
+                            </td>
+                        </tr>
+                    </table>
 
-                <label>Project Supervisor</label>
-                <asp:DropDownList ID="ddlProjectSupervisor" runat="server"
-                    CssClass="form-control"
-                    OnSelectedIndexChanged="ddlProjectSupervisor_SelectedIndexChanged"
-                    AutoPostBack="true">
-                </asp:DropDownList>
+                    <label>Project Supervisor</label>
+                    <asp:DropDownList ID="ddlProjectSupervisor" runat="server"
+                        CssClass="form-control"
+                        OnSelectedIndexChanged="ddlProjectSupervisor_SelectedIndexChanged"
+                        AutoPostBack="true">
+                    </asp:DropDownList>
 
-                <label>Company</label>
-                <asp:DropDownList ID="ddlCompany" runat="server"
-                    CssClass="form-control"
-                    OnSelectedIndexChanged="ddlCompany_SelectedIndexChanged"
-                    AutoPostBack="true">
-                </asp:DropDownList>
+                    <label>Company</label>
+                    <asp:DropDownList ID="ddlCompany" runat="server"
+                        CssClass="form-control"
+                        OnSelectedIndexChanged="ddlCompany_SelectedIndexChanged"
+                        AutoPostBack="true">
+                    </asp:DropDownList>
 
-                <label>Project Worker</label>
-                <asp:DropDownList ID="ddlProjectWorker" runat="server" W
-                    CssClass="form-control">
-                </asp:DropDownList>
+                    <label>Project Worker</label>
+                    <asp:DropDownList ID="ddlProjectWorker" runat="server" W
+                        CssClass="form-control">
+                    </asp:DropDownList>
 
-            </div>
-        </fieldset>
-        <div class="full-width button-group">
-            <asp:Button
-                ID="btnAddNewRow"
-                CssClass="button"
-                Width="100%"
-                runat="server"
-                Text="Add New"
-                OnClick="btnAddNewRow_Click"
-                OnClientClick="return ValidateAll();" />
+                </div>
+            </fieldset>
 
-            <asp:Button
-                ID="btnSave"
-                CssClass="button"
-                Width="100%"
-                runat="server"
-                Text="Save"
-                OnClick="btnSave_Click"
-                OnClientClick="return ValidateAllNew();" />
-        </div>
-        <div class="full-width">
-            <asp:Panel ID="pnlMsg" Visible="false" runat="server">
-                <asp:Label ID="lblMsg" runat="server" Font-Bold="true" Font-Size="Large" />
-            </asp:Panel>
         </div>
 
-        <fieldset class="filter-card">
+
+        <fieldset class="employee-grid-fieldset">
+            <legend>Timesheet Record:
+                <asp:Label ID="lblRecords" runat="server" Text="Records[0]" />
+            </legend>
+
             <asp:HiddenField ID="hdMinuts" runat="server" />
             <asp:HiddenField ID="hdTotalMinuts" runat="server" />
 
-            <legend>
-                <asp:Label ID="lblRecords" runat="server" Text="Records[0]" /></legend>
+
+            <div class="page-action-grid">
+
+                <div class="action-item">
+                    <asp:Button
+                        ID="btnAddNewRow"
+                        CssClass="button btn-post"
+                        Width="100%"
+                        runat="server"
+                        Text="Add New"
+                        OnClick="btnAddNewRow_Click"
+                        OnClientClick="return ValidateAll();" />
+
+                </div>
+
+                <div class="action-item">
+                    <asp:Button
+                        ID="btnSave"
+                        CssClass="button btn-post"
+                        Width="100%"
+                        runat="server"
+                        Text="Save"
+                        OnClick="btnSave_Click"
+                        OnClientClick="return ValidateAllNew();" />
+                </div>
+
+            </div>
 
             <div class="employee-grid-container">
+                <div align="center">
+                    <asp:Panel ID="pnlMsg" Visible="false" runat="server">
+                        <asp:Label ID="lblMsg" runat="server" Font-Bold="true" Font-Size="Large" />
+                    </asp:Panel>
+                </div>
+
                 <asp:GridView
                     CssClass="employee-grid"
                     ID="gvWorkerTimesheetList" runat="server" AutoGenerateColumns="False"
@@ -952,13 +894,15 @@
 
                         <asp:TemplateField HeaderText="Saved Timesheet Hours">
                             <ItemTemplate>
-                                <asp:TextBox ID="txtSavedTimesheetHours" Width="100%" runat="server" Text='<%# Eval("SAVED_TIMESHEET_HOURS") %>' Enabled="false" CssClass="textboxright" />
+                                <asp:TextBox ID="txtSavedTimesheetHours" Width="100%" runat="server" Text='<%# Eval("SAVED_TIMESHEET_HOURS") %>' Enabled="false"
+                                    CssClass="textboxright form-control" />
                             </ItemTemplate>
                         </asp:TemplateField>
 
                         <asp:TemplateField HeaderText="Balance Timesheet Hours">
                             <ItemTemplate>
-                                <asp:TextBox ID="txtBalTimesheetHours" Width="100%" runat="server" Text='<%# Eval("BAL_TIMESHEET_HRS") %>' Enabled="false" CssClass="textboxright" />
+                                <asp:TextBox ID="txtBalTimesheetHours" Width="100%" runat="server" Text='<%# Eval("BAL_TIMESHEET_HRS") %>' Enabled="false"
+                                    CssClass="textboxright form-control" />
                             </ItemTemplate>
                         </asp:TemplateField>
 
@@ -1073,7 +1017,7 @@
                                     Visible="false" />
                                 <asp:Label ID="lblSerialNo" runat="server" Text='<%# Eval("SERIAL_NO") %>' Visible="false" />
                                 <asp:TextBox ID="txtAdjustedWorkingHours" Width="100%" runat="server" Text='<%# Eval("ADJUSTED_WORKING_HOURS") %>'
-                                    Enabled="false" CssClass="textboxright" />
+                                    Enabled="false" CssClass="textboxright form-control" />
                             </ItemTemplate>
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="Balance Hours">
@@ -1112,13 +1056,11 @@
 
                 <input type="hidden" id="div_position" name="div_position" />
             </div>
+
         </fieldset>
 
 
-
-
     </div>
-
 
     <%--</ContentTemplate>
     </asp:UpdatePanel>--%>
