@@ -538,7 +538,7 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                 }
 
 
-                if (Convert.ToInt32(lblPunchMissed.Text) == 1 || txtBalTimesheetHours.Text== "00:00")
+                if (Convert.ToInt32(lblPunchMissed.Text) == 1 || txtBalTimesheetHours.Text == "00:00")
                 {
                     imgBtnAddNewRecord.Visible = false;
                     ddlJOBNos.Enabled = false;
@@ -555,7 +555,7 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                     ddlHours.BackColor = System.Drawing.Color.Transparent;
                     txtRemarks.Enabled = false;
                     txtRemarks.BackColor = System.Drawing.Color.Transparent;
-                    
+
 
 
 
@@ -593,7 +593,7 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                     txtRemarks.BackColor = System.Drawing.Color.LightYellow;
                 }
 
-                if (Convert.ToInt32(lblPrevExisted.Text) > 0)
+                if (!string.IsNullOrEmpty(lblPrevExisted.Text) && lblPrevExisted.Text != "0")
                 {
                     for (int i = 0; i < e.Row.Cells.Count; i++)
                     {
@@ -1765,12 +1765,12 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
 
             int projectHeadId = Convert.ToInt32(Session["EMP_RECORD_ID"]);
 
-            dsWorker = objTimesheet.GetWorkerListAll(entryDate, 
-                                                    prevDate, 
-                                                    unitID, 
-                                                    supervisorID, 
-                                                    projectWorkerID, 
-                                                    companyID, 
+            dsWorker = objTimesheet.GetWorkerListAll(entryDate,
+                                                    prevDate,
+                                                    unitID,
+                                                    supervisorID,
+                                                    projectWorkerID,
+                                                    companyID,
                                                     excludeMissedPunch,
                                                     excludeFullySubmitedHours,
                                                     projectHeadId);
