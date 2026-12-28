@@ -2928,6 +2928,25 @@ public partial class PROJECT_DMS_DesignList : System.Web.UI.Page
                 GetDesignDetailList();
                 return value;
             }
+            else if (value == -1)
+            {
+                string msg = "This draftsman is already assigned to another drawing on this date...!!!";
+                string script = "var old = document.getElementById('customRedAlert');"
+                    + "if (old) old.remove();"
+                    + "var overlay = document.createElement('div');"
+                    + "overlay.id = 'customRedAlert';"
+                    + "overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:99999;display:flex;justify-content:center;align-items:center;';"
+                    + "overlay.innerHTML = '<div style=\"background:#ffffff;padding:20px 25px;border-radius:8px;width:400px;box-shadow:0 4px 12px rgba(0,0,0,0.2);font-family:Arial,sans-serif;\">"
+                    + "<h4 style=\"margin:0 0 10px 0;color:#d32f2f;font-size:16px;\">Alert</h4>"
+                    + "<p style=\"margin:0 0 20px 0;color:#d32f2f;font-size:14px;\">" + msg + "</p>"
+                    + "<div style=\"text-align:right;\">"
+                    + "<button type=\"button\" onclick=\"document.getElementById(\\'customRedAlert\\').remove();\" style=\"background:#2563eb;color:#ffffff;border:none;padding:6px 18px;border-radius:4px;cursor:pointer;\">OK</button>"
+                    + "</div></div>';"
+                    + "document.body.appendChild(overlay);";
+
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "customRedAlert", script, true);
+                return value;
+            }
             else
             {
                 ExceptionMessage("Please try again...!!!");
