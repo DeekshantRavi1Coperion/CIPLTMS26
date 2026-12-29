@@ -392,13 +392,13 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
 
                 if (dtProdducts.Rows.Count > 0)
                 {
-                    if (ddlJOBNos.SelectedIndex > 0)
+                    if (ddlPONo.SelectedIndex > 0)
                     {
                         DataTable dtNew = new DataTable();
                         dtNew.Columns.Add("PRODCODE", typeof(string));
                         dtNew.Columns.Add("PRODCODE_WITH_DESCIRPT", typeof(string));
 
-                        foreach (DataRow drs in dtProdducts.Select("PO_NO='" + Convert.ToString(ddlJOBNos.SelectedValue) + "'"))
+                        foreach (DataRow drs in dtProdducts.Select("PO_NO='" + Convert.ToString(ddlPONo.SelectedValue) + "'"))
                         {
                             if (!string.IsNullOrEmpty(Convert.ToString(drs["PRODCODE"])))
                             {
@@ -538,7 +538,7 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                 }
 
 
-                if (Convert.ToInt32(lblPunchMissed.Text) == 1)
+                if (Convert.ToInt32(lblPunchMissed.Text) == 1 || txtBalTimesheetHours.Text == "00:00")
                 {
                     imgBtnAddNewRecord.Visible = false;
                     ddlJOBNos.Enabled = false;
@@ -555,12 +555,25 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                     ddlHours.BackColor = System.Drawing.Color.Transparent;
                     txtRemarks.Enabled = false;
                     txtRemarks.BackColor = System.Drawing.Color.Transparent;
-                    for (int i = 0; i < e.Row.Cells.Count; i++)
+
+
+
+
+                    if (Convert.ToInt32(lblPunchMissed.Text) == 1)
                     {
-                        e.Row.Cells[i].BackColor = System.Drawing.Color.LightPink;
+                        for (int i = 0; i < e.Row.Cells.Count; i++)
+                        {
+                            e.Row.Cells[i].BackColor = System.Drawing.Color.LightPink;
+                        }
                     }
 
-
+                    if (txtBalTimesheetHours.Text == "00:00")
+                    {
+                        for (int i = 0; i < e.Row.Cells.Count; i++)
+                        {
+                            e.Row.Cells[i].BackColor = System.Drawing.Color.LightGray;
+                        }
+                    }
                 }
                 else
                 {
@@ -580,7 +593,7 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                     txtRemarks.BackColor = System.Drawing.Color.LightYellow;
                 }
 
-                if (Convert.ToInt32(lblPrevExisted.Text) > 0)
+                if (!string.IsNullOrEmpty(lblPrevExisted.Text) && lblPrevExisted.Text != "0")
                 {
                     for (int i = 0; i < e.Row.Cells.Count; i++)
                     {
@@ -1706,6 +1719,7 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
             int projectWorkerID = 0;
             int companyID = 0;
             int excludeMissedPunch = 0;
+            int excludeFullySubmitedHours = 0;
 
             entryDate = Convert.ToDateTime(hdDate.Value).ToString("yyyy-MM-dd");
 
@@ -1738,8 +1752,28 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
             else
                 excludeMissedPunch = 0;
 
-            dsWorker = objTimesheet.GetWorkerListAll(entryDate, prevDate, unitID, supervisorID, projectWorkerID, companyID, excludeMissedPunch,
-                                                     Convert.ToInt32(Session["EMP_RECORD_ID"]));
+            if (ddlProjectSupervisor.SelectedIndex > 0)
+                companyID = Convert.ToInt32(ddlProjectSupervisor.SelectedValue);
+            else
+                companyID = 0;
+
+            if (chkExcludeFullySubmitedHours.Checked)
+                excludeFullySubmitedHours = 1;
+            else
+                excludeFullySubmitedHours = 0;
+
+
+            int projectHeadId = Convert.ToInt32(Session["EMP_RECORD_ID"]);
+
+            dsWorker = objTimesheet.GetWorkerListAll(entryDate,
+                                                    prevDate,
+                                                    unitID,
+                                                    supervisorID,
+                                                    projectWorkerID,
+                                                    companyID,
+                                                    excludeMissedPunch,
+                                                    excludeFullySubmitedHours,
+                                                    projectHeadId);
 
             if (dsWorker.Tables.Count > 0 && dsWorker.Tables[0].Rows.Count > 0)
             {
@@ -1892,6 +1926,13 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                     {
                         foreach (GridViewRow gr in gvWorkerTimesheetList.Rows)
                         {
+                            Label lblEntryDate = gr.FindControl("lblEntryDate") as Label;
+
+                            if (string.IsNullOrEmpty(lblEntryDate.Text))
+                            {
+                                continue;
+                            }
+
                             DropDownList ddlJOBNo = gr.FindControl("ddlJOBNo") as DropDownList;
                             TextBox txtJOBNo = gr.FindControl("txtJOBNo") as TextBox;
                             Label lblPunchMissed = gr.FindControl("lblPunchMissed") as Label;
@@ -1949,7 +1990,10 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                             Label lblBalanceWorkingHours = gr.FindControl("lblBalanceWorkingHours") as Label;
                             TextBox txtRemarks = gr.FindControl("txtRemarks") as TextBox;
 
-                            if (lblEmpCode.Text == dtEmployeeCode && lblEmployeeName.Text == dtEmployeeName && Convert.ToInt32(lblPunchMissed.Text) == 0)
+                            if (lblEmpCode.Text == dtEmployeeCode
+                                && lblEmployeeName.Text == dtEmployeeName
+                                && Convert.ToInt32(lblPunchMissed.Text) == 0
+                                && !string.IsNullOrEmpty(lblEntryDate.Text))
                             {
                                 if (!string.IsNullOrEmpty(lblEmpCode.Text))
                                     employeeCode = Convert.ToString(lblEmpCode.Text);
@@ -2139,11 +2183,11 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
                                 serialNos = serialNo.TrimEnd(',');
                             }
                         }
-                        //else
-                        //{
-                        //    ExceptionMessage("Please try again..!");
-                        //    return;
-                        //}
+                        else
+                        {
+                            ExceptionMessage("No timesheet hours saved. Please try again..!");
+                            return;
+                        }
                     }
                 }
 
