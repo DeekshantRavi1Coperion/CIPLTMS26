@@ -127,7 +127,10 @@ public partial class TIMESHEET_WORKER_UpdateWorkerTimesheetListTwo : System.Web.
 
                 DropDownList ddlJOBNos = (DropDownList)e.Row.FindControl("ddlJOBNo");
                 DropDownList ddlPONo = (DropDownList)e.Row.FindControl("ddlPONo");
+                
                 DropDownList ddlProductCodeWithDescription = (DropDownList)e.Row.FindControl("ddlProductCodeWithDescription");
+                TextBox txtProductDescription = (TextBox)e.Row.FindControl("txtProductDescription");
+                
                 DropDownList ddlEquipment = (DropDownList)e.Row.FindControl("ddlEquipment");
                 DropDownList ddlActivity = (DropDownList)e.Row.FindControl("ddlActivity");
 
@@ -262,7 +265,6 @@ public partial class TIMESHEET_WORKER_UpdateWorkerTimesheetListTwo : System.Web.
                     {
                         DataTable dtNew = new DataTable();
                         dtNew.Columns.Add("PRODCODE", typeof(string));
-                        dtNew.Columns.Add("PRODCODE_WITH_DESCIRPT", typeof(string));
 
                         foreach (DataRow drs in dtProdducts.Select("PO_NO='" + Convert.ToString(ddlPONo.SelectedValue) + "'"))
                         {
@@ -270,7 +272,6 @@ public partial class TIMESHEET_WORKER_UpdateWorkerTimesheetListTwo : System.Web.
                             {
                                 DataRow drn = dtNew.NewRow();
                                 drn["PRODCODE"] = drs["PRODCODE"];
-                                drn["PRODCODE_WITH_DESCIRPT"] = drs["PRODCODE_WITH_DESCIRPT"];
                                 dtNew.Rows.Add(drn);
                             }
                         }
@@ -278,7 +279,7 @@ public partial class TIMESHEET_WORKER_UpdateWorkerTimesheetListTwo : System.Web.
                         if (dtNew.Rows.Count > 0)
                         {
                             ddlProductCodeWithDescription.DataSource = dtNew;
-                            ddlProductCodeWithDescription.DataTextField = "PRODCODE_WITH_DESCIRPT";
+                            ddlProductCodeWithDescription.DataTextField = "PRODCODE";
                             ddlProductCodeWithDescription.DataValueField = "PRODCODE";
                             ddlProductCodeWithDescription.DataBind();
                             ddlProductCodeWithDescription.Items.Insert(0, "SELECT");
@@ -291,9 +292,11 @@ public partial class TIMESHEET_WORKER_UpdateWorkerTimesheetListTwo : System.Web.
                         if (!string.IsNullOrEmpty(Convert.ToString(dr["PRODCODE"])))
                         {
                             ddlProductCodeWithDescription.SelectedValue = Convert.ToString(dr["PRODCODE"]);
+                            txtProductDescription.Text= Convert.ToString(dr["ITEM_NAME"]);
                         }
                         else
                         {
+                            //txtProductDescription.Visible = false;
                             if (!string.IsNullOrEmpty(lblProductCode.Text))
                             {
                                 ddlProductCodeWithDescription.SelectedValue = lblProductCode.Text;
@@ -587,6 +590,7 @@ public partial class TIMESHEET_WORKER_UpdateWorkerTimesheetListTwo : System.Web.
 
 
                             TextBox txtRemarks = (TextBox)gr.FindControl("txtRemarks");
+                            TextBox txtProductDescription = (TextBox)gr.FindControl("txtProductDescription");
 
                             dr["SERIAL_NO"] = Convert.ToString(rindex);
 
@@ -629,8 +633,8 @@ public partial class TIMESHEET_WORKER_UpdateWorkerTimesheetListTwo : System.Web.
                             if (!string.IsNullOrEmpty(txtJOBNo.Text))
                                 dr["JOB_NO1"] = Convert.ToString(txtJOBNo.Text).ToUpper().Trim();
 
-                            if (!string.IsNullOrEmpty(txtItemName.Text))
-                                dr["ITEM_NAME"] = Convert.ToString(txtItemName.Text).Trim();
+                            //if (!string.IsNullOrEmpty(txtItemName.Text))
+                            //    dr["ITEM_NAME"] = Convert.ToString(txtItemName.Text).Trim();
 
 
                             //if (ddlSubitems.SelectedIndex > 0)
@@ -663,6 +667,9 @@ public partial class TIMESHEET_WORKER_UpdateWorkerTimesheetListTwo : System.Web.
 
                             if (!string.IsNullOrEmpty(txtRemarks.Text))
                                 dr["REMARKS"] = txtRemarks.Text;
+
+                            if (!string.IsNullOrEmpty(txtProductDescription.Text))
+                                dr["ITEM_NAME"] = txtProductDescription.Text;
 
                             dt.Rows.Add(dr);
                         }
@@ -1007,7 +1014,6 @@ public partial class TIMESHEET_WORKER_UpdateWorkerTimesheetListTwo : System.Web.
                 {
                     DataTable dtNew = new DataTable();
                     dtNew.Columns.Add("PRODCODE", typeof(string));
-                    dtNew.Columns.Add("PRODCODE_WITH_DESCIRPT", typeof(string));
 
                     foreach (DataRow dr in dtProdducts.Select("PO_NO='" + Convert.ToString(ddlPONo.SelectedValue) + "'"))
                     {
@@ -1015,7 +1021,6 @@ public partial class TIMESHEET_WORKER_UpdateWorkerTimesheetListTwo : System.Web.
                         if (!string.IsNullOrEmpty(Convert.ToString(dr["PO_NO"])))
                         {
                             drn["PRODCODE"] = dr["PRODCODE"];
-                            drn["PRODCODE_WITH_DESCIRPT"] = dr["PRODCODE_WITH_DESCIRPT"];
                             dtNew.Rows.Add(drn);
                         }
                     }
@@ -1023,11 +1028,44 @@ public partial class TIMESHEET_WORKER_UpdateWorkerTimesheetListTwo : System.Web.
                     if (dtNew.Rows.Count > 0)
                     {
                         ddlProductCodeWithDescription.DataSource = dtNew;
-                        ddlProductCodeWithDescription.DataTextField = "PRODCODE_WITH_DESCIRPT";
+                        ddlProductCodeWithDescription.DataTextField = "PRODCODE";
                         ddlProductCodeWithDescription.DataValueField = "PRODCODE";
                         ddlProductCodeWithDescription.DataBind();
                         ddlProductCodeWithDescription.Items.Insert(0, "SELECT");
                         ddlProductCodeWithDescription.SelectedIndex = 0;
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            ExceptionMessage(ex.ToString());
+            return;
+        }
+    }
+
+    protected void ddlProductCodeWithDescription_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        try
+        {
+            GridViewRow gvr = (GridViewRow)(((Control)sender).NamingContainer);
+
+            DropDownList ddlProductCodeWithDescription = (DropDownList)gvr.FindControl("ddlProductCodeWithDescription");
+            TextBox txtProductDescription = (TextBox)gvr.FindControl("txtProductDescription");
+
+            DataTable dtProdducts = (DataTable)Session["dtProdducts"];
+
+            txtProductDescription.Text = string.Empty;
+            //txtProductDescription.Visible = false;
+
+            if (dtProdducts.Rows.Count > 0)
+            {
+                if (ddlProductCodeWithDescription.SelectedIndex > 0)
+                {
+                    foreach (DataRow dr in dtProdducts.Select("PRODCODE='" + Convert.ToString(ddlProductCodeWithDescription.SelectedValue) + "'"))
+                    {
+                        txtProductDescription.Text = Convert.ToString(dr["DESCRIPT"]);
+                        //txtProductDescription.Visible = true;
                     }
                 }
             }
@@ -2065,7 +2103,10 @@ public partial class TIMESHEET_WORKER_UpdateWorkerTimesheetListTwo : System.Web.
                     
                     DropDownList ddlJOBNo = gr.FindControl("ddlJOBNo") as DropDownList;
                     DropDownList ddlPONo = gr.FindControl("ddlPONo") as DropDownList;
+                    
                     DropDownList ddlProductCodeWithDescription = gr.FindControl("ddlProductCodeWithDescription") as DropDownList;
+                    TextBox txtProductDescription = gr.FindControl("txtProductDescription") as TextBox;
+                    
                     DropDownList ddlEquipment = gr.FindControl("ddlEquipment") as DropDownList;
                     DropDownList ddlActivity = gr.FindControl("ddlActivity") as DropDownList;
 
@@ -2133,15 +2174,14 @@ public partial class TIMESHEET_WORKER_UpdateWorkerTimesheetListTwo : System.Web.
                         poNo = string.Empty;
 
                     if (ddlProductCodeWithDescription.SelectedIndex > 0)
-                    {
                         productCode = Convert.ToString(ddlProductCodeWithDescription.SelectedValue);
-                        productCodeWithDesc = Convert.ToString(ddlProductCodeWithDescription.SelectedItem.Text);
-                    }
                     else
-                    {
                         productCode = string.Empty;
+
+                    if (!string.IsNullOrEmpty(txtProductDescription.Text))
+                        productCodeWithDesc = txtProductDescription.Text;
+                    else
                         productCodeWithDesc = string.Empty;
-                    }
 
 
                     if (ddlEquipment.SelectedIndex > 0)

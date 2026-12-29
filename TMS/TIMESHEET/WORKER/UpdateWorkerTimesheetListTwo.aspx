@@ -187,9 +187,20 @@
                             <ItemTemplate>
                                 <asp:DropDownList ID="ddlProductCodeWithDescription"
                                     CssClass="form-control"
-                                    Width="150px"
-                                    runat="server">
+                                    Width="300px"
+                                    runat="server"
+                                    OnSelectedIndexChanged="ddlProductCodeWithDescription_SelectedIndexChanged"
+                                    AutoPostBack="true">
                                 </asp:DropDownList>
+                                <br />
+
+                                <asp:TextBox ID="txtProductDescription"
+                                    runat="server" TextMode="MultiLine" Rows="1"
+                                    Width="300px" Enabled="false"
+                                    Columns="50" CssClass="form-control"
+                                    Text='<%# Eval("ITEM_NAME") %>'
+                                    />
+
                             </ItemTemplate>
                         </asp:TemplateField>
 
