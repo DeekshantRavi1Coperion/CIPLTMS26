@@ -1752,10 +1752,10 @@ public partial class TIMESHEET_WORKER_AddUpdateWorkerTimesheetNewNine : System.W
             else
                 excludeMissedPunch = 0;
 
-            if (ddlProjectSupervisor.SelectedIndex > 0)
-                companyID = Convert.ToInt32(ddlProjectSupervisor.SelectedValue);
-            else
-                companyID = 0;
+            //if (ddlProjectSupervisor.SelectedIndex > 0)
+            //    companyID = Convert.ToInt32(ddlProjectSupervisor.SelectedValue);
+            //else
+            //    companyID = 0;
 
             if (chkExcludeFullySubmitedHours.Checked)
                 excludeFullySubmitedHours = 1;
